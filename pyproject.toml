@@ -1,0 +1,30 @@
+[project]
+name = "coding-shifts"
+version = "0.0.0"
+description = "Sudden shifts in cause-of-death coding across the WHO European Region, found with who-europe-mcp"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = [
+  "mcp>=2.3,<3",
+  "who-europe-mcp @ git+https://github.com/IskakovDamir/who-europe-mcp@27571d0",
+]
+optional-dependencies.figures = [ "matplotlib>=3.8" ]
+optional-dependencies.test = [ "pytest" ]
+
+[build-system]
+requires = [ "hatchling" ]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = [ "src/shifts" ]
+
+[tool.ruff]
+line-length = 120
+src = [ "src" ]
+
+[tool.pytest.ini_options]
+pythonpath = "src"
+testpaths = [ "tests" ]
