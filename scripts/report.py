@@ -1,6 +1,6 @@
 """Write REPORT.md from data/derived/flags.csv and data/derived/chapter_shares.csv (METHOD.md, Output).
 
-Usage: uv run python scripts/report.py
+Usage: uv run python scripts/report.py [--check]
 
 Every number in REPORT.md is computed here from the two tables, so the report cannot drift from the data. The text
 states what changed and never why: METHOD.md leaves the causes of unlabelled flags to people who know the country.
@@ -9,6 +9,7 @@ states what changed and never why: METHOD.md leaves the causes of unlabelled fla
 from __future__ import annotations
 
 import csv
+import sys
 from collections import Counter, defaultdict
 
 from shifts.server import ROOT
@@ -132,7 +133,13 @@ def main() -> None:
             "without a label."
         ),
     ]
-    (ROOT / "REPORT.md").write_text("\n".join(lines) + "\n")
+    text = "\n".join(lines) + "\n"
+    if "--check" in sys.argv:
+        if (ROOT / "REPORT.md").read_text() != text:
+            raise SystemExit("REPORT.md differs from a fresh render; run scripts/report.py")
+        print("REPORT.md matches the tables")
+        return
+    (ROOT / "REPORT.md").write_text(text)
     print(f"REPORT.md: {len(flags)} flags, {len(unlabelled)} unlabelled in {len(series)} series")
 
 
