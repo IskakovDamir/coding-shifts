@@ -48,3 +48,39 @@ The scan must flag Kazakhstan's chapter G00-G99 (as a step, a drift or both) bet
 - Shares move when other chapters move: a fall in one chapter raises the others. A flag in a large chapter is read together with the chapters that moved against it in the same years.
 - The scan sees chapters only. A shift between codes inside a chapter, for example between ischaemic heart disease and other heart disease, is invisible to it.
 - Countries with few deaths can only show large shifts because of the noise condition.
+
+## Amendment of 2026-12-09, after the report
+
+An independent review of the first version of REPORT.md (commit f26811f) led to the changes below. The rules, the thresholds, the two labels, the stored answers and the 281 flags they produce are unchanged: `data/derived/chapter_shares.csv` and `data/derived/flags.csv` are byte for byte the files of the first version, and a test now recomputes the flags from the released chapter shares. Everything recorded here is either presentation of the same flags or analysis that was added after the results had been seen, and REPORT.md marks the second kind as added after the report and exploratory.
+
+### Wording
+
+The title and the text above speak of shifts in coding. A flag shows a shift in the recorded cause structure and is a candidate for a change in coding or certification. The stored answers show that some flags are mortality events, for example where one external cause code holds most of the deaths of chapter V01-Y98 in the end year. REPORT.md and README.md now use this wording, and the table of flags gives the leading code of the chapter in the end year and the change in all-cause registered deaths for every flag, so that a reader can tell the two apart.
+
+### The label for a change of cause list
+
+The label "cause list changed" stays as fixed above. REPORT.md words it as "coincides with a change of reporting format" and shows those 30 flags in the main table together with the 59 flags without a label. A change of list does not by itself move a chapter's share: lists 103 and 104 report ICD-10 codes at three and at four characters, the server rebuilds every chapter of the condensed list 101 from categories of that list, and under every list the chapters add up to the all-cause total. REPORT.md gives the counts behind this.
+
+### Coverage
+
+`scripts/pull_chapters.py` asked for every year from 1990 to 2025 and dropped a year without a record when the all-causes question failed or returned a list other than 101, 103 and 104. Eight country-years in WHO's ICD-10 files were dropped in this way: the Netherlands 1996-1999 and Sweden 1997-1998 under list 10M, for which who-europe-mcp has no all-causes code, and Portugal 2004-2005 under list UE1. They stay outside the scan, because the Data section above names lists 101, 103 and 104. The script now writes every country-year it leaves out to `data/skipped.csv` with its cause list, the WHO file that holds it and the reason, and REPORT.md derives its coverage sentence from that file.
+
+The file was produced on 2026-12-09 by asking the server again for all causes only (`scripts/pull_chapters.py --skipped-only`), from the same WHO files as the pull of 2026-12-08, with no chapter pulled again. It holds 795 country-years: 428 under an ICD-9 list, 359 for which the server returned no data, and the 8 above. Albania and Monaco have no scanned year, which the same file shows. who-europe-mcp looks for ICD-9 data only up to 2010, so Greece 2011-2013, which the server's cached copy of WHO's ICD-9 file holds under list 09B, are among the 359; they are ICD-9 years and outside the scan in either case.
+
+### The validation case
+
+The validation above is a check on one known case. Three flags of Kazakhstan's G00-G99 lie inside the window from 2010 to 2016 (step 2012-2013, drift 2010-2015 and drift 2011-2016), and each of them carries the label for a change of cause list. The author knew the case before the rules were written: the answers for Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan and Uzbekistan had been retrieved for `IskakovDamir/central-asia-yll` between 07:39 and 14:08 UTC on 2026-12-08 (the manifest of that repository), and this file was committed at 14:39 UTC on the same day. The check therefore shows that the rules can find one shift that was known in advance, and it says nothing about how often they miss one.
+
+The Why section says that the shift is mainly G93. The stored answers give the precise shares. In 2013, the first year that Kazakhstan reports with detailed codes, G93 holds 2,193 of 8,355 deaths in G00-G99 (26.2%). In 2018 the G93 codes among the 20 leading codes that the answers store hold 9,944 of 17,336 (57.4%), which is a lower bound for the share of G93.
+
+### Added after the report
+
+None of the following was fixed in advance. The definitions were chosen after the flags had been seen, and they change no flag.
+
+- Episodes. Flags of one country and chapter whose year spans overlap or share a year are merged into one episode, and REPORT.md reports episodes next to flags.
+- Leading codes. `data/derived/leading_codes.csv` copies the leading codes that the stored answers hold for the chapter in both years of every flag. The titles of their ICD-10 categories were read from WHO's ICD-10 browser (version 2019) and are stored with their addresses in `data/icd10_titles.csv`.
+- Two more columns in the table of flags. The largest opposite move is the other chapter whose share moved most against the flag between the same two years. A change persists when at least half of it is still there in the last year the country reports.
+- Two cases that were not used to write the rules, named by the review: the Russian Federation's G00-G99 after 2012, which the scan misses because the five-year change stays under 5.0 points, and the United Kingdom's F00-F99 in 2010-2011, which the scan flags.
+- Measurements of what the rules cannot see: year-on-year changes in large chapters that the relative part of the step rule excludes, the asymmetry of that part between rises and falls, changes across gaps in the reported years, and flags whose two years differ by 10% or more in all-cause registered deaths.
+- The countries without a COVID-19 flag, sorted by reason, including Tajikistan and Uzbekistan, whose files hold no death under U00-U99.
+- A data dictionary in `data/README.md`, and the caveats of the stored answers in `data/derived/caveats.csv`.
