@@ -51,7 +51,7 @@ The scan must flag Kazakhstan's chapter G00-G99 (as a step, a drift or both) bet
 
 ## Amendment of 2026-12-09, after the report
 
-An independent review of the first version of REPORT.md (commit f26811f) led to the changes below. The rules, the thresholds, the two labels, the stored answers and the 281 flags they produce are unchanged: `data/derived/chapter_shares.csv` and `data/derived/flags.csv` are byte for byte the files of the first version, and a test now recomputes the flags from the released chapter shares. Everything recorded here is either presentation of the same flags or analysis that was added after the results had been seen, and REPORT.md marks the second kind as added after the report and exploratory.
+An independent review of the first version of REPORT.md (commit f26811f) led to the changes below. The review was made by an AI model (Claude) run as a separate reviewer that was given the repository and not the reasoning behind it, at the author's request; no human expert has reviewed this work yet. The rules, the thresholds, the two labels, the stored answers and the 281 flags they produce are unchanged: `data/derived/chapter_shares.csv` and `data/derived/flags.csv` are byte for byte the files of the first version, and a test now recomputes the flags from the released chapter shares. Everything recorded here is either presentation of the same flags or analysis that was added after the results had been seen, and REPORT.md marks the second kind as added after the report and exploratory.
 
 ### Wording
 
