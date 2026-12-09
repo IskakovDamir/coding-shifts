@@ -15,8 +15,8 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.12"
-      - name: Install
-        run: uv pip install -e ".[test]"
+      - name: Install the versions pinned in uv.lock
+        run: uv sync --locked --extra test
       - name: Lint
         run: uvx ruff check . && uvx ruff format --check .
       - name: Unit tests

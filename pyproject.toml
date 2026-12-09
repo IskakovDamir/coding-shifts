@@ -1,7 +1,7 @@
 [project]
 name = "coding-shifts"
 version = "0.0.0"
-description = "Sudden shifts in cause-of-death coding across the WHO European Region, found with who-europe-mcp"
+description = "Sudden shifts in the recorded cause-of-death structure across the WHO European Region, found with who-europe-mcp"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
 dependencies = [
