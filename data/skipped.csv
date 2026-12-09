@@ -1,0 +1,796 @@
+iso3,year,icd_list,source_file,reason
+ALB,1990,,,no data returned
+ALB,1991,,,no data returned
+ALB,1992,09B,morticd09.zip,ICD-9 list
+ALB,1993,09B,morticd09.zip,ICD-9 list
+ALB,1994,09B,morticd09.zip,ICD-9 list
+ALB,1995,09B,morticd09.zip,ICD-9 list
+ALB,1996,09B,morticd09.zip,ICD-9 list
+ALB,1997,09B,morticd09.zip,ICD-9 list
+ALB,1998,09B,morticd09.zip,ICD-9 list
+ALB,1999,09B,morticd09.zip,ICD-9 list
+ALB,2000,09B,morticd09.zip,ICD-9 list
+ALB,2001,09B,morticd09.zip,ICD-9 list
+ALB,2002,09B,morticd09.zip,ICD-9 list
+ALB,2003,09B,morticd09.zip,ICD-9 list
+ALB,2004,09B,morticd09.zip,ICD-9 list
+ALB,2005,09B,morticd09.zip,ICD-9 list
+ALB,2006,09B,morticd09.zip,ICD-9 list
+ALB,2007,09B,morticd09.zip,ICD-9 list
+ALB,2008,09B,morticd09.zip,ICD-9 list
+ALB,2009,09B,morticd09.zip,ICD-9 list
+ALB,2010,09B,morticd09.zip,ICD-9 list
+ALB,2011,,,no data returned
+ALB,2012,,,no data returned
+ALB,2013,,,no data returned
+ALB,2014,,,no data returned
+ALB,2015,,,no data returned
+ALB,2016,,,no data returned
+ALB,2017,,,no data returned
+ALB,2018,,,no data returned
+ALB,2019,,,no data returned
+ALB,2020,,,no data returned
+ALB,2021,,,no data returned
+ALB,2022,,,no data returned
+ALB,2023,,,no data returned
+ALB,2024,,,no data returned
+ALB,2025,,,no data returned
+AND,1990,,,no data returned
+AND,1991,,,no data returned
+AND,1992,,,no data returned
+AND,1993,,,no data returned
+AND,1994,,,no data returned
+AND,1995,,,no data returned
+AND,1996,,,no data returned
+AND,1997,,,no data returned
+AND,1998,,,no data returned
+AND,1999,,,no data returned
+AND,2000,,,no data returned
+AND,2001,,,no data returned
+AND,2002,,,no data returned
+AND,2003,,,no data returned
+AND,2004,,,no data returned
+AND,2005,,,no data returned
+AND,2006,,,no data returned
+AND,2007,,,no data returned
+AND,2008,,,no data returned
+AND,2009,,,no data returned
+AND,2010,,,no data returned
+AND,2021,,,no data returned
+AND,2022,,,no data returned
+AND,2023,,,no data returned
+AND,2024,,,no data returned
+AND,2025,,,no data returned
+ARM,1990,09N,morticd09.zip,ICD-9 list
+ARM,1991,09N,morticd09.zip,ICD-9 list
+ARM,1992,09N,morticd09.zip,ICD-9 list
+ARM,1993,09N,morticd09.zip,ICD-9 list
+ARM,1994,09N,morticd09.zip,ICD-9 list
+ARM,1995,09N,morticd09.zip,ICD-9 list
+ARM,1996,09N,morticd09.zip,ICD-9 list
+ARM,1997,09N,morticd09.zip,ICD-9 list
+ARM,1998,09N,morticd09.zip,ICD-9 list
+ARM,1999,09N,morticd09.zip,ICD-9 list
+ARM,2000,09N,morticd09.zip,ICD-9 list
+ARM,2001,09N,morticd09.zip,ICD-9 list
+ARM,2002,09N,morticd09.zip,ICD-9 list
+ARM,2003,09N,morticd09.zip,ICD-9 list
+ARM,2004,,,no data returned
+ARM,2005,,,no data returned
+ARM,2025,,,no data returned
+AUT,1990,09B,morticd09.zip,ICD-9 list
+AUT,1991,09B,morticd09.zip,ICD-9 list
+AUT,1992,09B,morticd09.zip,ICD-9 list
+AUT,1993,09B,morticd09.zip,ICD-9 list
+AUT,1994,09B,morticd09.zip,ICD-9 list
+AUT,1995,09B,morticd09.zip,ICD-9 list
+AUT,1996,09B,morticd09.zip,ICD-9 list
+AUT,1997,09B,morticd09.zip,ICD-9 list
+AUT,1998,09B,morticd09.zip,ICD-9 list
+AUT,1999,09B,morticd09.zip,ICD-9 list
+AUT,2000,09B,morticd09.zip,ICD-9 list
+AUT,2001,09B,morticd09.zip,ICD-9 list
+AUT,2025,,,no data returned
+AZE,1990,09N,morticd09.zip,ICD-9 list
+AZE,1991,09N,morticd09.zip,ICD-9 list
+AZE,1992,09N,morticd09.zip,ICD-9 list
+AZE,1993,09N,morticd09.zip,ICD-9 list
+AZE,1994,09N,morticd09.zip,ICD-9 list
+AZE,1995,09N,morticd09.zip,ICD-9 list
+AZE,1996,09N,morticd09.zip,ICD-9 list
+AZE,1997,09N,morticd09.zip,ICD-9 list
+AZE,1998,09N,morticd09.zip,ICD-9 list
+AZE,1999,09N,morticd09.zip,ICD-9 list
+AZE,2000,09N,morticd09.zip,ICD-9 list
+AZE,2005,,,no data returned
+AZE,2006,,,no data returned
+AZE,2008,,,no data returned
+AZE,2009,,,no data returned
+AZE,2010,,,no data returned
+AZE,2011,,,no data returned
+AZE,2012,,,no data returned
+AZE,2013,,,no data returned
+AZE,2014,,,no data returned
+AZE,2015,,,no data returned
+AZE,2016,,,no data returned
+AZE,2017,,,no data returned
+AZE,2018,,,no data returned
+AZE,2019,,,no data returned
+AZE,2020,,,no data returned
+AZE,2021,,,no data returned
+AZE,2022,,,no data returned
+AZE,2023,,,no data returned
+AZE,2024,,,no data returned
+AZE,2025,,,no data returned
+BEL,1990,09B,morticd09.zip,ICD-9 list
+BEL,1991,09B,morticd09.zip,ICD-9 list
+BEL,1992,09B,morticd09.zip,ICD-9 list
+BEL,1993,09B,morticd09.zip,ICD-9 list
+BEL,1994,09B,morticd09.zip,ICD-9 list
+BEL,1995,09B,morticd09.zip,ICD-9 list
+BEL,1996,09B,morticd09.zip,ICD-9 list
+BEL,1997,09B,morticd09.zip,ICD-9 list
+BEL,2023,,,no data returned
+BEL,2024,,,no data returned
+BEL,2025,,,no data returned
+BGR,1990,09B,morticd09.zip,ICD-9 list
+BGR,1991,09B,morticd09.zip,ICD-9 list
+BGR,1992,09B,morticd09.zip,ICD-9 list
+BGR,1993,09B,morticd09.zip,ICD-9 list
+BGR,1994,09B,morticd09.zip,ICD-9 list
+BGR,1995,09B,morticd09.zip,ICD-9 list
+BGR,1996,09B,morticd09.zip,ICD-9 list
+BGR,1997,09B,morticd09.zip,ICD-9 list
+BGR,1998,09B,morticd09.zip,ICD-9 list
+BGR,1999,09B,morticd09.zip,ICD-9 list
+BGR,2000,09B,morticd09.zip,ICD-9 list
+BGR,2001,09B,morticd09.zip,ICD-9 list
+BGR,2002,09B,morticd09.zip,ICD-9 list
+BGR,2003,09B,morticd09.zip,ICD-9 list
+BGR,2004,09B,morticd09.zip,ICD-9 list
+BGR,2024,,,no data returned
+BGR,2025,,,no data returned
+BIH,1990,09B,morticd09.zip,ICD-9 list
+BIH,1991,09B,morticd09.zip,ICD-9 list
+BIH,1992,,,no data returned
+BIH,1993,,,no data returned
+BIH,1994,,,no data returned
+BIH,1995,,,no data returned
+BIH,1996,,,no data returned
+BIH,1997,,,no data returned
+BIH,1998,,,no data returned
+BIH,1999,,,no data returned
+BIH,2000,,,no data returned
+BIH,2001,,,no data returned
+BIH,2002,,,no data returned
+BIH,2003,,,no data returned
+BIH,2004,,,no data returned
+BIH,2005,,,no data returned
+BIH,2006,,,no data returned
+BIH,2007,,,no data returned
+BIH,2008,,,no data returned
+BIH,2009,,,no data returned
+BIH,2010,,,no data returned
+BIH,2012,,,no data returned
+BIH,2013,,,no data returned
+BIH,2015,,,no data returned
+BIH,2025,,,no data returned
+BLR,1990,09N,morticd09.zip,ICD-9 list
+BLR,1991,09N,morticd09.zip,ICD-9 list
+BLR,1992,09N,morticd09.zip,ICD-9 list
+BLR,1993,09N,morticd09.zip,ICD-9 list
+BLR,1994,09N,morticd09.zip,ICD-9 list
+BLR,1995,09N,morticd09.zip,ICD-9 list
+BLR,1996,,,no data returned
+BLR,1997,09N,morticd09.zip,ICD-9 list
+BLR,1998,09N,morticd09.zip,ICD-9 list
+BLR,1999,09N,morticd09.zip,ICD-9 list
+BLR,2000,09N,morticd09.zip,ICD-9 list
+BLR,2001,09N,morticd09.zip,ICD-9 list
+BLR,2004,,,no data returned
+BLR,2005,,,no data returned
+BLR,2006,,,no data returned
+BLR,2012,,,no data returned
+BLR,2015,,,no data returned
+BLR,2016,,,no data returned
+BLR,2017,,,no data returned
+BLR,2019,,,no data returned
+BLR,2020,,,no data returned
+BLR,2021,,,no data returned
+BLR,2022,,,no data returned
+BLR,2023,,,no data returned
+BLR,2024,,,no data returned
+BLR,2025,,,no data returned
+CHE,1990,,,no data returned
+CHE,1991,,,no data returned
+CHE,1992,,,no data returned
+CHE,1993,,,no data returned
+CHE,1994,,,no data returned
+CHE,2024,,,no data returned
+CHE,2025,,,no data returned
+CYP,1990,,,no data returned
+CYP,1991,,,no data returned
+CYP,1992,,,no data returned
+CYP,1993,,,no data returned
+CYP,1994,,,no data returned
+CYP,1995,,,no data returned
+CYP,1996,,,no data returned
+CYP,1997,,,no data returned
+CYP,1998,,,no data returned
+CYP,2001,,,no data returned
+CYP,2002,,,no data returned
+CYP,2003,,,no data returned
+CYP,2024,,,no data returned
+CYP,2025,,,no data returned
+CZE,1990,09B,morticd09.zip,ICD-9 list
+CZE,1991,09B,morticd09.zip,ICD-9 list
+CZE,1992,09B,morticd09.zip,ICD-9 list
+CZE,1993,09B,morticd09.zip,ICD-9 list
+CZE,2025,,,no data returned
+DEU,1990,09B,morticd09.zip,ICD-9 list
+DEU,1991,09B,morticd09.zip,ICD-9 list
+DEU,1992,09B,morticd09.zip,ICD-9 list
+DEU,1993,09B,morticd09.zip,ICD-9 list
+DEU,1994,09B,morticd09.zip,ICD-9 list
+DEU,1995,09B,morticd09.zip,ICD-9 list
+DEU,1996,09B,morticd09.zip,ICD-9 list
+DEU,1997,09B,morticd09.zip,ICD-9 list
+DEU,2021,,,no data returned
+DEU,2022,,,no data returned
+DEU,2023,,,no data returned
+DEU,2024,,,no data returned
+DEU,2025,,,no data returned
+DNK,1990,,,no data returned
+DNK,1991,,,no data returned
+DNK,1992,,,no data returned
+DNK,1993,,,no data returned
+DNK,2023,,,no data returned
+DNK,2024,,,no data returned
+DNK,2025,,,no data returned
+ESP,1990,09B,morticd09.zip,ICD-9 list
+ESP,1991,09B,morticd09.zip,ICD-9 list
+ESP,1992,09B,morticd09.zip,ICD-9 list
+ESP,1993,09B,morticd09.zip,ICD-9 list
+ESP,1994,09B,morticd09.zip,ICD-9 list
+ESP,1995,09B,morticd09.zip,ICD-9 list
+ESP,1996,09B,morticd09.zip,ICD-9 list
+ESP,1997,09B,morticd09.zip,ICD-9 list
+ESP,1998,09B,morticd09.zip,ICD-9 list
+ESP,2025,,,no data returned
+EST,1990,09N,morticd09.zip,ICD-9 list
+EST,1991,09N,morticd09.zip,ICD-9 list
+EST,1992,09N,morticd09.zip,ICD-9 list
+EST,1993,09N,morticd09.zip,ICD-9 list
+EST,1994,09B,morticd09.zip,ICD-9 list
+EST,1995,09B,morticd09.zip,ICD-9 list
+EST,1996,09B,morticd09.zip,ICD-9 list
+EST,2025,,,no data returned
+FIN,1990,09B,morticd09.zip,ICD-9 list
+FIN,1991,09B,morticd09.zip,ICD-9 list
+FIN,1992,09B,morticd09.zip,ICD-9 list
+FIN,1993,09B,morticd09.zip,ICD-9 list
+FIN,1994,09B,morticd09.zip,ICD-9 list
+FIN,1995,09B,morticd09.zip,ICD-9 list
+FIN,2025,,,no data returned
+FRA,1990,09B,morticd09.zip,ICD-9 list
+FRA,1991,09B,morticd09.zip,ICD-9 list
+FRA,1992,09B,morticd09.zip,ICD-9 list
+FRA,1993,09B,morticd09.zip,ICD-9 list
+FRA,1994,09B,morticd09.zip,ICD-9 list
+FRA,1995,09B,morticd09.zip,ICD-9 list
+FRA,1996,09B,morticd09.zip,ICD-9 list
+FRA,1997,09B,morticd09.zip,ICD-9 list
+FRA,1998,09B,morticd09.zip,ICD-9 list
+FRA,1999,09B,morticd09.zip,ICD-9 list
+FRA,2024,,,no data returned
+FRA,2025,,,no data returned
+GBR,1990,09B,morticd09.zip,ICD-9 list
+GBR,1991,09B,morticd09.zip,ICD-9 list
+GBR,1992,09B,morticd09.zip,ICD-9 list
+GBR,1993,09B,morticd09.zip,ICD-9 list
+GBR,1994,09B,morticd09.zip,ICD-9 list
+GBR,1995,09B,morticd09.zip,ICD-9 list
+GBR,1996,09B,morticd09.zip,ICD-9 list
+GBR,1997,09B,morticd09.zip,ICD-9 list
+GBR,1998,09B,morticd09.zip,ICD-9 list
+GBR,1999,09B,morticd09.zip,ICD-9 list
+GBR,2000,,,no data returned
+GBR,2025,,,no data returned
+GEO,1990,09N,morticd09.zip,ICD-9 list
+GEO,1991,09N,morticd09.zip,ICD-9 list
+GEO,1992,09N,morticd09.zip,ICD-9 list
+GEO,1993,,,no data returned
+GEO,1994,09N,morticd09.zip,ICD-9 list
+GEO,1995,09N,morticd09.zip,ICD-9 list
+GEO,1996,09N,morticd09.zip,ICD-9 list
+GEO,1997,09N,morticd09.zip,ICD-9 list
+GEO,2002,,,no data returned
+GEO,2003,,,no data returned
+GEO,2008,,,no data returned
+GEO,2022,,,no data returned
+GEO,2025,,,no data returned
+GRC,1990,09B,morticd09.zip,ICD-9 list
+GRC,1991,09B,morticd09.zip,ICD-9 list
+GRC,1992,09B,morticd09.zip,ICD-9 list
+GRC,1993,09B,morticd09.zip,ICD-9 list
+GRC,1994,09B,morticd09.zip,ICD-9 list
+GRC,1995,09B,morticd09.zip,ICD-9 list
+GRC,1996,09B,morticd09.zip,ICD-9 list
+GRC,1997,09B,morticd09.zip,ICD-9 list
+GRC,1998,09B,morticd09.zip,ICD-9 list
+GRC,1999,09B,morticd09.zip,ICD-9 list
+GRC,2000,09B,morticd09.zip,ICD-9 list
+GRC,2001,09B,morticd09.zip,ICD-9 list
+GRC,2002,09B,morticd09.zip,ICD-9 list
+GRC,2003,09B,morticd09.zip,ICD-9 list
+GRC,2004,09B,morticd09.zip,ICD-9 list
+GRC,2005,09B,morticd09.zip,ICD-9 list
+GRC,2006,09B,morticd09.zip,ICD-9 list
+GRC,2007,09B,morticd09.zip,ICD-9 list
+GRC,2008,09B,morticd09.zip,ICD-9 list
+GRC,2009,09B,morticd09.zip,ICD-9 list
+GRC,2010,09B,morticd09.zip,ICD-9 list
+GRC,2011,,,no data returned
+GRC,2012,,,no data returned
+GRC,2013,,,no data returned
+GRC,2023,,,no data returned
+GRC,2024,,,no data returned
+GRC,2025,,,no data returned
+HRV,1990,09B,morticd09.zip,ICD-9 list
+HRV,1991,09B,morticd09.zip,ICD-9 list
+HRV,1992,09B,morticd09.zip,ICD-9 list
+HRV,1993,09B,morticd09.zip,ICD-9 list
+HRV,1994,09B,morticd09.zip,ICD-9 list
+HRV,2022,,,no data returned
+HRV,2024,,,no data returned
+HRV,2025,,,no data returned
+HUN,1990,09B,morticd09.zip,ICD-9 list
+HUN,1991,09B,morticd09.zip,ICD-9 list
+HUN,1992,09B,morticd09.zip,ICD-9 list
+HUN,1993,09B,morticd09.zip,ICD-9 list
+HUN,1994,09B,morticd09.zip,ICD-9 list
+HUN,1995,09B,morticd09.zip,ICD-9 list
+HUN,2025,,,no data returned
+IRL,1990,09B,morticd09.zip,ICD-9 list
+IRL,1991,09B,morticd09.zip,ICD-9 list
+IRL,1992,09B,morticd09.zip,ICD-9 list
+IRL,1993,09B,morticd09.zip,ICD-9 list
+IRL,1994,09B,morticd09.zip,ICD-9 list
+IRL,1995,09B,morticd09.zip,ICD-9 list
+IRL,1996,09B,morticd09.zip,ICD-9 list
+IRL,1997,09B,morticd09.zip,ICD-9 list
+IRL,1998,09B,morticd09.zip,ICD-9 list
+IRL,1999,09B,morticd09.zip,ICD-9 list
+IRL,2000,09B,morticd09.zip,ICD-9 list
+IRL,2001,09B,morticd09.zip,ICD-9 list
+IRL,2002,09B,morticd09.zip,ICD-9 list
+IRL,2003,09B,morticd09.zip,ICD-9 list
+IRL,2004,09B,morticd09.zip,ICD-9 list
+IRL,2005,09B,morticd09.zip,ICD-9 list
+IRL,2006,09B,morticd09.zip,ICD-9 list
+IRL,2023,,,no data returned
+IRL,2024,,,no data returned
+IRL,2025,,,no data returned
+ISL,1990,09B,morticd09.zip,ICD-9 list
+ISL,1991,09B,morticd09.zip,ICD-9 list
+ISL,1992,09B,morticd09.zip,ICD-9 list
+ISL,1993,09B,morticd09.zip,ICD-9 list
+ISL,1994,09B,morticd09.zip,ICD-9 list
+ISL,1995,09B,morticd09.zip,ICD-9 list
+ISL,2025,,,no data returned
+ISR,1990,09B,morticd09.zip,ICD-9 list
+ISR,1991,09B,morticd09.zip,ICD-9 list
+ISR,1992,09B,morticd09.zip,ICD-9 list
+ISR,1993,09B,morticd09.zip,ICD-9 list
+ISR,1994,09B,morticd09.zip,ICD-9 list
+ISR,1995,09B,morticd09.zip,ICD-9 list
+ISR,1996,09B,morticd09.zip,ICD-9 list
+ISR,1997,09B,morticd09.zip,ICD-9 list
+ISR,2024,,,no data returned
+ISR,2025,,,no data returned
+ITA,1990,09B,morticd09.zip,ICD-9 list
+ITA,1991,09B,morticd09.zip,ICD-9 list
+ITA,1992,09B,morticd09.zip,ICD-9 list
+ITA,1993,09B,morticd09.zip,ICD-9 list
+ITA,1994,09B,morticd09.zip,ICD-9 list
+ITA,1995,09B,morticd09.zip,ICD-9 list
+ITA,1996,09B,morticd09.zip,ICD-9 list
+ITA,1997,09B,morticd09.zip,ICD-9 list
+ITA,1998,09B,morticd09.zip,ICD-9 list
+ITA,1999,09B,morticd09.zip,ICD-9 list
+ITA,2000,09B,morticd09.zip,ICD-9 list
+ITA,2001,09B,morticd09.zip,ICD-9 list
+ITA,2002,09B,morticd09.zip,ICD-9 list
+ITA,2024,,,no data returned
+ITA,2025,,,no data returned
+KAZ,1990,09N,morticd09.zip,ICD-9 list
+KAZ,1991,09B,morticd09.zip,ICD-9 list
+KAZ,1992,09B,morticd09.zip,ICD-9 list
+KAZ,1993,09B,morticd09.zip,ICD-9 list
+KAZ,1994,09B,morticd09.zip,ICD-9 list
+KAZ,1995,09B,morticd09.zip,ICD-9 list
+KAZ,1996,09B,morticd09.zip,ICD-9 list
+KAZ,1997,09B,morticd09.zip,ICD-9 list
+KAZ,1998,09B,morticd09.zip,ICD-9 list
+KAZ,1999,09B,morticd09.zip,ICD-9 list
+KAZ,2000,09B,morticd09.zip,ICD-9 list
+KAZ,2001,09B,morticd09.zip,ICD-9 list
+KAZ,2002,09B,morticd09.zip,ICD-9 list
+KAZ,2003,09B,morticd09.zip,ICD-9 list
+KAZ,2025,,,no data returned
+KGZ,1990,09N,morticd09.zip,ICD-9 list
+KGZ,1991,09N,morticd09.zip,ICD-9 list
+KGZ,1992,09N,morticd09.zip,ICD-9 list
+KGZ,1993,09N,morticd09.zip,ICD-9 list
+KGZ,1994,09N,morticd09.zip,ICD-9 list
+KGZ,1995,09N,morticd09.zip,ICD-9 list
+KGZ,1996,09N,morticd09.zip,ICD-9 list
+KGZ,1997,09N,morticd09.zip,ICD-9 list
+KGZ,1998,09N,morticd09.zip,ICD-9 list
+KGZ,1999,09N,morticd09.zip,ICD-9 list
+KGZ,2024,,,no data returned
+KGZ,2025,,,no data returned
+LTU,1990,09N,morticd09.zip,ICD-9 list
+LTU,1991,09N,morticd09.zip,ICD-9 list
+LTU,1992,09N,morticd09.zip,ICD-9 list
+LTU,1993,09B,morticd09.zip,ICD-9 list
+LTU,1994,09B,morticd09.zip,ICD-9 list
+LTU,1995,09B,morticd09.zip,ICD-9 list
+LTU,1996,09B,morticd09.zip,ICD-9 list
+LTU,1997,09B,morticd09.zip,ICD-9 list
+LTU,2025,,,no data returned
+LUX,1990,09B,morticd09.zip,ICD-9 list
+LUX,1991,09B,morticd09.zip,ICD-9 list
+LUX,1992,09B,morticd09.zip,ICD-9 list
+LUX,1993,09B,morticd09.zip,ICD-9 list
+LUX,1994,09B,morticd09.zip,ICD-9 list
+LUX,1995,09B,morticd09.zip,ICD-9 list
+LUX,1996,09B,morticd09.zip,ICD-9 list
+LUX,1997,09B,morticd09.zip,ICD-9 list
+LUX,2025,,,no data returned
+LVA,1990,09N,morticd09.zip,ICD-9 list
+LVA,1991,09N,morticd09.zip,ICD-9 list
+LVA,1992,09N,morticd09.zip,ICD-9 list
+LVA,1993,09N,morticd09.zip,ICD-9 list
+LVA,1994,09N,morticd09.zip,ICD-9 list
+LVA,1995,09N,morticd09.zip,ICD-9 list
+LVA,2025,,,no data returned
+MCO,1990,,,no data returned
+MCO,1991,,,no data returned
+MCO,1992,,,no data returned
+MCO,1993,,,no data returned
+MCO,1994,,,no data returned
+MCO,1995,,,no data returned
+MCO,1996,,,no data returned
+MCO,1997,,,no data returned
+MCO,1998,,,no data returned
+MCO,1999,,,no data returned
+MCO,2000,,,no data returned
+MCO,2001,,,no data returned
+MCO,2002,,,no data returned
+MCO,2003,,,no data returned
+MCO,2004,,,no data returned
+MCO,2005,,,no data returned
+MCO,2006,,,no data returned
+MCO,2007,,,no data returned
+MCO,2008,,,no data returned
+MCO,2009,,,no data returned
+MCO,2010,,,no data returned
+MCO,2011,,,no data returned
+MCO,2012,,,no data returned
+MCO,2013,,,no data returned
+MCO,2014,,,no data returned
+MCO,2015,,,no data returned
+MCO,2016,,,no data returned
+MCO,2017,,,no data returned
+MCO,2018,,,no data returned
+MCO,2019,,,no data returned
+MCO,2020,,,no data returned
+MCO,2021,,,no data returned
+MCO,2022,,,no data returned
+MCO,2023,,,no data returned
+MCO,2024,,,no data returned
+MCO,2025,,,no data returned
+MDA,1990,09N,morticd09.zip,ICD-9 list
+MDA,1991,09B,morticd09.zip,ICD-9 list
+MDA,1992,09B,morticd09.zip,ICD-9 list
+MDA,1993,09B,morticd09.zip,ICD-9 list
+MDA,1994,09B,morticd09.zip,ICD-9 list
+MDA,1995,09B,morticd09.zip,ICD-9 list
+MDA,2024,,,no data returned
+MDA,2025,,,no data returned
+MKD,1990,,,no data returned
+MKD,1991,09B,morticd09.zip,ICD-9 list
+MKD,1992,09B,morticd09.zip,ICD-9 list
+MKD,1993,09B,morticd09.zip,ICD-9 list
+MKD,1994,09B,morticd09.zip,ICD-9 list
+MKD,1995,09B,morticd09.zip,ICD-9 list
+MKD,1996,09B,morticd09.zip,ICD-9 list
+MKD,1997,09B,morticd09.zip,ICD-9 list
+MKD,1998,09B,morticd09.zip,ICD-9 list
+MKD,1999,09B,morticd09.zip,ICD-9 list
+MKD,2000,09B,morticd09.zip,ICD-9 list
+MKD,2001,09B,morticd09.zip,ICD-9 list
+MKD,2002,09B,morticd09.zip,ICD-9 list
+MKD,2003,09B,morticd09.zip,ICD-9 list
+MKD,2004,09B,morticd09.zip,ICD-9 list
+MKD,2005,09B,morticd09.zip,ICD-9 list
+MKD,2014,,,no data returned
+MKD,2025,,,no data returned
+MLT,1990,09B,morticd09.zip,ICD-9 list
+MLT,1991,09B,morticd09.zip,ICD-9 list
+MLT,1992,09B,morticd09.zip,ICD-9 list
+MLT,1993,09B,morticd09.zip,ICD-9 list
+MLT,1994,09B,morticd09.zip,ICD-9 list
+MLT,2023,,,no data returned
+MLT,2024,,,no data returned
+MLT,2025,,,no data returned
+MNE,1990,,,no data returned
+MNE,1991,,,no data returned
+MNE,1992,,,no data returned
+MNE,1993,,,no data returned
+MNE,1994,,,no data returned
+MNE,1995,,,no data returned
+MNE,1996,,,no data returned
+MNE,1997,,,no data returned
+MNE,1998,,,no data returned
+MNE,1999,,,no data returned
+MNE,2010,,,no data returned
+MNE,2011,,,no data returned
+MNE,2012,,,no data returned
+MNE,2013,,,no data returned
+MNE,2014,,,no data returned
+MNE,2015,,,no data returned
+MNE,2016,,,no data returned
+MNE,2018,,,no data returned
+MNE,2020,,,no data returned
+MNE,2021,,,no data returned
+MNE,2022,,,no data returned
+MNE,2023,,,no data returned
+MNE,2024,,,no data returned
+MNE,2025,,,no data returned
+NLD,1990,09B,morticd09.zip,ICD-9 list
+NLD,1991,09B,morticd09.zip,ICD-9 list
+NLD,1992,09B,morticd09.zip,ICD-9 list
+NLD,1993,09B,morticd09.zip,ICD-9 list
+NLD,1994,09B,morticd09.zip,ICD-9 list
+NLD,1995,09B,morticd09.zip,ICD-9 list
+NLD,1996,10M,morticd10_part1.zip,list in the ICD-10 files that METHOD.md does not name
+NLD,1997,10M,morticd10_part1.zip,list in the ICD-10 files that METHOD.md does not name
+NLD,1998,10M,morticd10_part1.zip,list in the ICD-10 files that METHOD.md does not name
+NLD,1999,10M,morticd10_part1.zip,list in the ICD-10 files that METHOD.md does not name
+NLD,2025,,,no data returned
+NOR,1990,09B,morticd09.zip,ICD-9 list
+NOR,1991,09B,morticd09.zip,ICD-9 list
+NOR,1992,09B,morticd09.zip,ICD-9 list
+NOR,1993,09B,morticd09.zip,ICD-9 list
+NOR,1994,09B,morticd09.zip,ICD-9 list
+NOR,1995,09B,morticd09.zip,ICD-9 list
+NOR,2017,,,no data returned
+NOR,2018,,,no data returned
+NOR,2019,,,no data returned
+NOR,2020,,,no data returned
+NOR,2021,,,no data returned
+NOR,2022,,,no data returned
+NOR,2023,,,no data returned
+NOR,2024,,,no data returned
+NOR,2025,,,no data returned
+POL,1990,09B,morticd09.zip,ICD-9 list
+POL,1991,09B,morticd09.zip,ICD-9 list
+POL,1992,09B,morticd09.zip,ICD-9 list
+POL,1993,09B,morticd09.zip,ICD-9 list
+POL,1994,09B,morticd09.zip,ICD-9 list
+POL,1995,09B,morticd09.zip,ICD-9 list
+POL,1996,09B,morticd09.zip,ICD-9 list
+POL,1997,,,no data returned
+POL,1998,,,no data returned
+POL,2025,,,no data returned
+PRT,1990,09B,morticd09.zip,ICD-9 list
+PRT,1991,09B,morticd09.zip,ICD-9 list
+PRT,1992,09B,morticd09.zip,ICD-9 list
+PRT,1993,09B,morticd09.zip,ICD-9 list
+PRT,1994,09B,morticd09.zip,ICD-9 list
+PRT,1995,09B,morticd09.zip,ICD-9 list
+PRT,1996,09B,morticd09.zip,ICD-9 list
+PRT,1997,09B,morticd09.zip,ICD-9 list
+PRT,1998,09B,morticd09.zip,ICD-9 list
+PRT,1999,09B,morticd09.zip,ICD-9 list
+PRT,2000,09B,morticd09.zip,ICD-9 list
+PRT,2001,09B,morticd09.zip,ICD-9 list
+PRT,2004,UE1,morticd10_part2.zip,list in the ICD-10 files that METHOD.md does not name
+PRT,2005,UE1,morticd10_part2.zip,list in the ICD-10 files that METHOD.md does not name
+PRT,2006,,,no data returned
+PRT,2020,,,no data returned
+PRT,2021,,,no data returned
+PRT,2023,,,no data returned
+PRT,2024,,,no data returned
+PRT,2025,,,no data returned
+ROU,1990,09B,morticd09.zip,ICD-9 list
+ROU,1991,09B,morticd09.zip,ICD-9 list
+ROU,1992,09B,morticd09.zip,ICD-9 list
+ROU,1993,09B,morticd09.zip,ICD-9 list
+ROU,1994,09B,morticd09.zip,ICD-9 list
+ROU,1995,09B,morticd09.zip,ICD-9 list
+ROU,1996,09B,morticd09.zip,ICD-9 list
+ROU,1997,09B,morticd09.zip,ICD-9 list
+ROU,1998,09B,morticd09.zip,ICD-9 list
+ROU,2024,,,no data returned
+ROU,2025,,,no data returned
+RUS,1990,09N,morticd09.zip,ICD-9 list
+RUS,1991,09N,morticd09.zip,ICD-9 list
+RUS,1992,09N,morticd09.zip,ICD-9 list
+RUS,1993,09N,morticd09.zip,ICD-9 list
+RUS,1994,09N,morticd09.zip,ICD-9 list
+RUS,1995,09N,morticd09.zip,ICD-9 list
+RUS,1996,09N,morticd09.zip,ICD-9 list
+RUS,1997,09N,morticd09.zip,ICD-9 list
+RUS,1998,09N,morticd09.zip,ICD-9 list
+RUS,2020,,,no data returned
+RUS,2021,,,no data returned
+RUS,2022,,,no data returned
+RUS,2023,,,no data returned
+RUS,2024,,,no data returned
+RUS,2025,,,no data returned
+SMR,1990,,,no data returned
+SMR,1991,,,no data returned
+SMR,1992,,,no data returned
+SMR,1993,,,no data returned
+SMR,1994,,,no data returned
+SMR,1995,09B,morticd09.zip,ICD-9 list
+SMR,1996,09B,morticd09.zip,ICD-9 list
+SMR,1997,09B,morticd09.zip,ICD-9 list
+SMR,1998,09B,morticd09.zip,ICD-9 list
+SMR,1999,09B,morticd09.zip,ICD-9 list
+SMR,2000,09B,morticd09.zip,ICD-9 list
+SMR,2002,09B,morticd09.zip,ICD-9 list
+SMR,2003,,,no data returned
+SMR,2004,,,no data returned
+SMR,2005,09B,morticd09.zip,ICD-9 list
+SMR,2006,,,no data returned
+SMR,2007,,,no data returned
+SMR,2024,,,no data returned
+SMR,2025,,,no data returned
+SRB,1990,,,no data returned
+SRB,1991,,,no data returned
+SRB,1992,,,no data returned
+SRB,1993,,,no data returned
+SRB,1994,,,no data returned
+SRB,1995,,,no data returned
+SRB,1996,,,no data returned
+SRB,1997,,,no data returned
+SRB,2025,,,no data returned
+SVK,1990,,,no data returned
+SVK,1991,,,no data returned
+SVK,1992,09B,morticd09.zip,ICD-9 list
+SVK,1993,09B,morticd09.zip,ICD-9 list
+SVK,2011,,,no data returned
+SVK,2015,,,no data returned
+SVK,2025,,,no data returned
+SVN,1990,09B,morticd09.zip,ICD-9 list
+SVN,1991,09B,morticd09.zip,ICD-9 list
+SVN,1992,09B,morticd09.zip,ICD-9 list
+SVN,1993,09B,morticd09.zip,ICD-9 list
+SVN,1994,09B,morticd09.zip,ICD-9 list
+SVN,1995,09B,morticd09.zip,ICD-9 list
+SVN,1996,09B,morticd09.zip,ICD-9 list
+SVN,2025,,,no data returned
+SWE,1990,09B,morticd09.zip,ICD-9 list
+SWE,1991,09B,morticd09.zip,ICD-9 list
+SWE,1992,09B,morticd09.zip,ICD-9 list
+SWE,1993,09B,morticd09.zip,ICD-9 list
+SWE,1994,09B,morticd09.zip,ICD-9 list
+SWE,1995,09B,morticd09.zip,ICD-9 list
+SWE,1996,09B,morticd09.zip,ICD-9 list
+SWE,1997,10M,morticd10_part1.zip,list in the ICD-10 files that METHOD.md does not name
+SWE,1998,10M,morticd10_part1.zip,list in the ICD-10 files that METHOD.md does not name
+SWE,2025,,,no data returned
+TJK,1990,09N,morticd09.zip,ICD-9 list
+TJK,1991,09N,morticd09.zip,ICD-9 list
+TJK,1992,09N,morticd09.zip,ICD-9 list
+TJK,1993,09N,morticd09.zip,ICD-9 list
+TJK,1994,09N,morticd09.zip,ICD-9 list
+TJK,1995,09N,morticd09.zip,ICD-9 list
+TJK,1996,09N,morticd09.zip,ICD-9 list
+TJK,1997,09N,morticd09.zip,ICD-9 list
+TJK,1998,09N,morticd09.zip,ICD-9 list
+TJK,1999,09N,morticd09.zip,ICD-9 list
+TJK,2000,09N,morticd09.zip,ICD-9 list
+TJK,2001,09N,morticd09.zip,ICD-9 list
+TJK,2002,09N,morticd09.zip,ICD-9 list
+TJK,2003,09N,morticd09.zip,ICD-9 list
+TJK,2004,09N,morticd09.zip,ICD-9 list
+TJK,2005,09N,morticd09.zip,ICD-9 list
+TJK,2006,,,no data returned
+TJK,2007,,,no data returned
+TJK,2008,,,no data returned
+TJK,2009,,,no data returned
+TJK,2010,,,no data returned
+TJK,2011,,,no data returned
+TJK,2012,,,no data returned
+TJK,2013,,,no data returned
+TJK,2014,,,no data returned
+TJK,2015,,,no data returned
+TJK,2023,,,no data returned
+TJK,2024,,,no data returned
+TJK,2025,,,no data returned
+TKM,1990,09N,morticd09.zip,ICD-9 list
+TKM,1991,09B,morticd09.zip,ICD-9 list
+TKM,1992,09B,morticd09.zip,ICD-9 list
+TKM,1993,09B,morticd09.zip,ICD-9 list
+TKM,1994,09N,morticd09.zip,ICD-9 list
+TKM,1995,09N,morticd09.zip,ICD-9 list
+TKM,1996,09N,morticd09.zip,ICD-9 list
+TKM,1997,09N,morticd09.zip,ICD-9 list
+TKM,1998,09N,morticd09.zip,ICD-9 list
+TKM,2016,,,no data returned
+TKM,2017,,,no data returned
+TKM,2018,,,no data returned
+TKM,2019,,,no data returned
+TKM,2020,,,no data returned
+TKM,2021,,,no data returned
+TKM,2022,,,no data returned
+TKM,2023,,,no data returned
+TKM,2024,,,no data returned
+TKM,2025,,,no data returned
+TUR,1990,,,no data returned
+TUR,1991,,,no data returned
+TUR,1992,,,no data returned
+TUR,1993,,,no data returned
+TUR,1994,,,no data returned
+TUR,1995,,,no data returned
+TUR,1996,,,no data returned
+TUR,1997,,,no data returned
+TUR,1998,,,no data returned
+TUR,1999,,,no data returned
+TUR,2000,,,no data returned
+TUR,2001,,,no data returned
+TUR,2002,,,no data returned
+TUR,2003,,,no data returned
+TUR,2004,,,no data returned
+TUR,2005,,,no data returned
+TUR,2006,,,no data returned
+TUR,2007,,,no data returned
+TUR,2008,,,no data returned
+TUR,2024,,,no data returned
+TUR,2025,,,no data returned
+UKR,1990,09N,morticd09.zip,ICD-9 list
+UKR,1991,09N,morticd09.zip,ICD-9 list
+UKR,1992,09N,morticd09.zip,ICD-9 list
+UKR,1993,09N,morticd09.zip,ICD-9 list
+UKR,1994,09N,morticd09.zip,ICD-9 list
+UKR,1995,09N,morticd09.zip,ICD-9 list
+UKR,1996,09N,morticd09.zip,ICD-9 list
+UKR,1997,09N,morticd09.zip,ICD-9 list
+UKR,1998,09N,morticd09.zip,ICD-9 list
+UKR,1999,09N,morticd09.zip,ICD-9 list
+UKR,2000,09N,morticd09.zip,ICD-9 list
+UKR,2001,09N,morticd09.zip,ICD-9 list
+UKR,2002,09N,morticd09.zip,ICD-9 list
+UKR,2003,09N,morticd09.zip,ICD-9 list
+UKR,2004,09N,morticd09.zip,ICD-9 list
+UKR,2013,,,no data returned
+UKR,2016,,,no data returned
+UKR,2020,,,no data returned
+UKR,2021,,,no data returned
+UKR,2022,,,no data returned
+UKR,2023,,,no data returned
+UKR,2024,,,no data returned
+UKR,2025,,,no data returned
+UZB,1990,09N,morticd09.zip,ICD-9 list
+UZB,1991,09N,morticd09.zip,ICD-9 list
+UZB,1992,09N,morticd09.zip,ICD-9 list
+UZB,1993,09N,morticd09.zip,ICD-9 list
+UZB,1994,09N,morticd09.zip,ICD-9 list
+UZB,1995,09N,morticd09.zip,ICD-9 list
+UZB,1996,09N,morticd09.zip,ICD-9 list
+UZB,1997,09N,morticd09.zip,ICD-9 list
+UZB,1998,09N,morticd09.zip,ICD-9 list
+UZB,1999,09N,morticd09.zip,ICD-9 list
+UZB,2000,09N,morticd09.zip,ICD-9 list
+UZB,2001,09N,morticd09.zip,ICD-9 list
+UZB,2002,09N,morticd09.zip,ICD-9 list
+UZB,2003,09N,morticd09.zip,ICD-9 list
+UZB,2006,,,no data returned
+UZB,2007,,,no data returned
+UZB,2008,,,no data returned
+UZB,2025,,,no data returned
