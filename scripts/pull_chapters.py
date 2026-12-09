@@ -1,11 +1,15 @@
 """Pull registered deaths by ICD-10 chapter for every country of the WHO European Region (METHOD.md, Data).
 
-Usage: uv run python scripts/pull_chapters.py [ISO3 ...]
+Usage: uv run python scripts/pull_chapters.py [--skipped-only] [ISO3 ...]
 
-For each country and year from 1990 to 2025 the script asks for all causes; a year without data, or with an ICD-9
-cause list, is skipped. For every ICD-10 year it asks for each chapter of METHOD.md, both sexes. A chapter that the
-condensed list 101 cannot isolate is recorded as refused. Answers are stored under data/raw/chapters/ and listed in
-data/manifest.csv; refusals are listed in data/refused.csv.
+For each country and year from 1990 to 2025 the script asks for all causes. A year without data, or with a cause list
+other than 101, 103 and 104, is left out of the scan and written to data/skipped.csv with its cause list, the WHO file
+that holds it and the reason. For every other year it asks for each chapter of METHOD.md, both sexes. A chapter that
+the condensed list 101 cannot isolate is recorded as refused. Answers are stored under data/raw/chapters/ and listed
+in data/manifest.csv; refusals are listed in data/refused.csv.
+
+With --skipped-only the script asks the all-causes question again for every country and year and rewrites
+data/skipped.csv without pulling any chapter, so the file can be rebuilt next to answers that are already stored.
 """
 
 from __future__ import annotations
@@ -79,12 +83,39 @@ CHAPTERS = [
 ]  # fmt: skip
 ICD10_LISTS = {"101", "103", "104"}
 YEARS = range(1990, 2026)
+SKIPPED_FIELDS = ["iso3", "year", "icd_list", "source_file", "reason"]
 
 
-async def main(countries: list[str]) -> None:
+async def skipped_row(server: Server, iso3: str, year: int) -> dict[str, str]:
+    """Why a country-year is left out: asks which cause list WHO's files hold for it, if any."""
+    assert server.client is not None
+    result = await server.client.call_tool("list_mortality_causes", {"country": iso3, "year": year, "limit": 1})
+    row = {"iso3": iso3, "year": str(year), "icd_list": "", "source_file": "", "reason": "no data returned"}
+    if result.is_error:  # the server looks in the ICD-10 file for the year and, up to 2010, in the ICD-9 file
+        return row
+    content = result.structured_content or {}
+    row["icd_list"] = content["icd_list"]
+    row["source_file"] = ";".join(f["file"] for f in content["source"]["files"])
+    icd9 = row["source_file"].startswith("morticd09")
+    row["reason"] = "ICD-9 list" if icd9 else "list in the ICD-10 files that METHOD.md does not name"
+    return row
+
+
+def merge_rows(path: Path, fields: list[str], countries: list[str], new: list[dict[str, str]]) -> None:
+    """Replace the rows of ``countries`` in a CSV and keep the rows of every other country."""
+    old = list(csv.DictReader(path.open())) if path.exists() else []
+    keep = [r for r in old if r["iso3"] not in countries]
+    with path.open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(sorted(keep + new, key=lambda r: [r[f] for f in fields]))
+
+
+async def main(countries: list[str], skipped_only: bool) -> None:
     assert len(COUNTRIES) == 53, len(COUNTRIES)
     started = time.monotonic()
     refused: list[dict[str, str]] = []
+    skipped: list[dict[str, str]] = []
     async with Server() as server:
         assert server.client is not None
         for iso3 in countries:
@@ -94,10 +125,12 @@ async def main(countries: list[str]) -> None:
                 result = await server.client.call_tool(
                     "get_deaths_by_age", {"country": iso3, "year": year, "cause": "all", "sex": "ALL"}
                 )
-                if result.is_error:
-                    continue
-                icd_list = (result.structured_content or {}).get("cause", {}).get("icd_list")
+                icd_list = None if result.is_error else (result.structured_content or {})["cause"]["icd_list"]
                 if icd_list not in ICD10_LISTS:
+                    skipped.append(await skipped_row(server, iso3, year))
+                    continue
+                years += 1
+                if skipped_only:
                     continue
                 await server.call(
                     "get_deaths_by_age",
@@ -111,18 +144,15 @@ async def main(countries: list[str]) -> None:
                     except RuntimeError as error:
                         refused.append({"iso3": iso3, "year": str(year), "icd_list": icd_list, "chapter": chapter,
                                         "reason": str(error)[:300]})  # fmt: skip
-                years += 1
             server.flush()
-            print(f"{iso3}: {years} ICD-10 years ({time.monotonic() - started:.0f} s)", flush=True)
-    path = ROOT / "data" / "refused.csv"
-    old = list(csv.DictReader(path.open())) if path.exists() else []
-    keep = [r for r in old if r["iso3"] not in countries]
-    with path.open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=["iso3", "year", "icd_list", "chapter", "reason"])
-        writer.writeheader()
-        writer.writerows(sorted(keep + refused, key=lambda r: (r["iso3"], r["year"], r["chapter"])))
-    print(f"{len(refused)} refused chapter queries")
+            print(f"{iso3}: {years} scanned years ({time.monotonic() - started:.0f} s)", flush=True)
+    merge_rows(ROOT / "data" / "skipped.csv", SKIPPED_FIELDS, countries, skipped)
+    print(f"{len(skipped)} skipped country-years")
+    if not skipped_only:
+        merge_rows(ROOT / "data" / "refused.csv", ["iso3", "year", "icd_list", "chapter", "reason"], countries, refused)
+        print(f"{len(refused)} refused chapter queries")
 
 
 if __name__ == "__main__":
-    asyncio.run(main([c.upper() for c in sys.argv[1:]] or COUNTRIES))
+    arguments = [a.upper() for a in sys.argv[1:] if a != "--skipped-only"]
+    asyncio.run(main(arguments or COUNTRIES, "--skipped-only" in sys.argv))
