@@ -55,6 +55,24 @@ def _source_files(result: dict[str, Any]) -> str:
     return ";".join(f"{f.get('file')}@{f.get('last_modified')}" for f in files)
 
 
+PASSED_ON = ("WHO_EUROPE_MCP_CACHE_DIR", "TMPDIR")
+
+
+def server_env(extra: dict[str, str] | None = None) -> dict[str, str] | None:
+    """The environment of the server process.
+
+    The MCP client passes only a few variables by default, so the server's cache setting is passed on here.
+    """
+    if extra:
+        return {**os.environ, **extra}
+    passed = {k: os.environ[k] for k in PASSED_ON if k in os.environ}
+    if not passed:
+        return None
+    from mcp.client.stdio import get_default_environment
+
+    return {**get_default_environment(), **passed}
+
+
 class Server:
     """One MCP session to who-europe-mcp that stores every answer."""
 
@@ -66,8 +84,7 @@ class Server:
 
     async def __aenter__(self) -> Self:
         # Extra environment variables (such as the path of a local life table) stay out of the stored arguments.
-        env = {**os.environ, **self._env} if self._env else None
-        params = StdioServerParameters(command=server_command(), args=[], env=env)
+        params = StdioServerParameters(command=server_command(), args=[], env=server_env(self._env))
         self.client = await self._stack.enter_async_context(Client(params))
         return self
 

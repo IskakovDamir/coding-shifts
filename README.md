@@ -29,7 +29,7 @@ WHO's conditions for these files apply to this repository and to anyone who reus
 ```bash
 uv sync --extra test --extra figures     # installs the versions pinned in uv.lock
 uv run pytest
-uv run python scripts/pull_chapters.py   # about 15 to 20 minutes; downloads WHO's files through who-europe-mcp
+uv run python scripts/pull_chapters.py   # about 20 minutes for the first pull; downloads WHO's files through who-europe-mcp
 uv run python scripts/scan.py            # stops if the validation case of METHOD.md fails
 uv run python scripts/report.py
 uv run python scripts/figures.py

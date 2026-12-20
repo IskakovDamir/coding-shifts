@@ -198,3 +198,15 @@ def test_pull_check_refers_to_the_committed_tables():
         assert check[f"SHA-256 of {name}"]["this_repository"] == hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
     with (ROOT / "data" / "manifest.csv").open(newline="") as handle:
         assert check["stored answers"]["this_repository"] == str(sum(1 for _ in csv.DictReader(handle)))
+
+
+def test_the_cache_setting_reaches_the_server(monkeypatch):
+    from shifts.server import server_env
+
+    monkeypatch.delenv("WHO_EUROPE_MCP_CACHE_DIR", raising=False)
+    monkeypatch.delenv("TMPDIR", raising=False)
+    assert server_env() is None
+    monkeypatch.setenv("WHO_EUROPE_MCP_CACHE_DIR", "/elsewhere/cache")
+    env = server_env()
+    assert env["WHO_EUROPE_MCP_CACHE_DIR"] == "/elsewhere/cache"
+    assert "PATH" in env

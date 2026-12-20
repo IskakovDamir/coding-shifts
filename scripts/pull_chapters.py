@@ -94,7 +94,7 @@ async def skipped_row(server: Server, iso3: str, year: int) -> dict[str, str]:
     assert server.client is not None
     result = await server.client.call_tool("list_mortality_causes", {"country": iso3, "year": year, "limit": 1})
     row = {"iso3": iso3, "year": str(year), "icd_list": "", "source_file": "", "reason": "no data returned"}
-    if result.is_error:  # the server looks in the ICD-10 file for the year and, up to 2010, in the ICD-9 file
+    if result.is_error:  # 0.1.4 looks in the ICD-10 part for the year first, then in the ICD-9 file for any year
         return row
     content = result.structured_content or {}
     row["icd_list"] = content["icd_list"]
