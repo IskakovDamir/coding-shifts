@@ -1,0 +1,14 @@
+item,this_repository,complete_pull,same
+stored answers,23499,23499,yes
+retrieval (UTC),2026-12-08T14:40:48Z to 2026-12-20T20:16:57Z,2026-12-20T20:05:34Z to 2026-12-20T20:17:44Z,no
+answers to the same question,23499,23499,yes
+of them with the same total,23499,23499,yes
+of them with the same leading codes,23499,23499,yes
+of them with the same cause list,23499,23499,yes
+SHA-256 of data/derived/chapter_shares.csv,bb7ddc48fde347e93e03e4a251656117d4734b4aa4cfbc344e4762e58649d522,bb7ddc48fde347e93e03e4a251656117d4734b4aa4cfbc344e4762e58649d522,yes
+SHA-256 of data/derived/flags.csv,6d5e040bbdff85431de7203b1ebc328c05cfa179c81261344e48520a500444db,6d5e040bbdff85431de7203b1ebc328c05cfa179c81261344e48520a500444db,yes
+SHA-256 of data/derived/leading_codes.csv,de23a46866dab7aa02c4fc15dcebd2083b2e8f1aa706d9ff6ffcbc4ebd5ae079,de23a46866dab7aa02c4fc15dcebd2083b2e8f1aa706d9ff6ffcbc4ebd5ae079,yes
+SHA-256 of data/derived/caveats.csv,bc9d9aa8c690d27bcf26c00ef57013c63612d250188353196bfcb67e2d2b2958,e53918f09d9f5026dc6a2c6c45f1084bc356eafe3181b90fc39367c61777e206,no
+SHA-256 of data/skipped.csv,92bae01058fccda214f99c79170cef83d7bf08b98e42da94e2c9a5d12298828c,92bae01058fccda214f99c79170cef83d7bf08b98e42da94e2c9a5d12298828c,yes
+SHA-256 of data/refused.csv,298b7594ef110de3a0daa0407cabaac9635581b3d4fce0a4f8c596ac4443d997,298b7594ef110de3a0daa0407cabaac9635581b3d4fce0a4f8c596ac4443d997,yes
+countries with the under-registration caveat,KAZ KGZ TJK TKM UZB,ARM AZE BIH GEO KAZ KGZ MKD MNE SRB TJK TKM UZB,no

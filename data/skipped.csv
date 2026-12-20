@@ -330,9 +330,9 @@ GRC,2007,09B,morticd09.zip,ICD-9 list
 GRC,2008,09B,morticd09.zip,ICD-9 list
 GRC,2009,09B,morticd09.zip,ICD-9 list
 GRC,2010,09B,morticd09.zip,ICD-9 list
-GRC,2011,,,no data returned
-GRC,2012,,,no data returned
-GRC,2013,,,no data returned
+GRC,2011,09B,morticd09.zip,ICD-9 list
+GRC,2012,09B,morticd09.zip,ICD-9 list
+GRC,2013,09B,morticd09.zip,ICD-9 list
 GRC,2023,,,no data returned
 GRC,2024,,,no data returned
 GRC,2025,,,no data returned
@@ -555,10 +555,6 @@ NLD,1992,09B,morticd09.zip,ICD-9 list
 NLD,1993,09B,morticd09.zip,ICD-9 list
 NLD,1994,09B,morticd09.zip,ICD-9 list
 NLD,1995,09B,morticd09.zip,ICD-9 list
-NLD,1996,10M,morticd10_part1.zip,list in the ICD-10 files that METHOD.md does not name
-NLD,1997,10M,morticd10_part1.zip,list in the ICD-10 files that METHOD.md does not name
-NLD,1998,10M,morticd10_part1.zip,list in the ICD-10 files that METHOD.md does not name
-NLD,1999,10M,morticd10_part1.zip,list in the ICD-10 files that METHOD.md does not name
 NLD,2025,,,no data returned
 NOR,1990,09B,morticd09.zip,ICD-9 list
 NOR,1991,09B,morticd09.zip,ICD-9 list
@@ -681,8 +677,6 @@ SWE,1993,09B,morticd09.zip,ICD-9 list
 SWE,1994,09B,morticd09.zip,ICD-9 list
 SWE,1995,09B,morticd09.zip,ICD-9 list
 SWE,1996,09B,morticd09.zip,ICD-9 list
-SWE,1997,10M,morticd10_part1.zip,list in the ICD-10 files that METHOD.md does not name
-SWE,1998,10M,morticd10_part1.zip,list in the ICD-10 files that METHOD.md does not name
 SWE,2025,,,no data returned
 TJK,1990,09N,morticd09.zip,ICD-9 list
 TJK,1991,09N,morticd09.zip,ICD-9 list
