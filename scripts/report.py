@@ -4,16 +4,18 @@ Usage: uv run python scripts/report.py [--check]
 
 Every number in REPORT.md, and every number between the `generated` markers of README.md, is computed here from the
 tables under data/, so the texts cannot drift from the data. With --check the script renders both again and fails if
-a file differs, or if a number that the amendment of METHOD.md quotes is no longer the computed one.
+a file differs, or if a number that an amendment of METHOD.md quotes is no longer the computed one.
 
 The fixed part of the method (the rules, the thresholds and the two labels) is imported from shifts.scan and is not
 changed here. What this script adds is presentation of the same flags and the measurements that the amendment of
-2026-12-09 lists as added after the report.
+2026-12-09 lists as added after the report. The amendment of 2026-12-21 adds the years under list 10M; the tables of the
+first scan are kept under data/first_scan/ and the report compares the two scans.
 """
 
 from __future__ import annotations
 
 import csv
+import math
 import re
 import statistics
 import sys
@@ -35,6 +37,7 @@ ONS_URL = (
 FORMAT_LABEL = "cause list changed"
 COVID_LABEL = "COVID-19"
 KNOWN_CASE = ("KAZ", "G00-G99", 2010, 2016)  # the validation window of METHOD.md
+OECD_DOI = "https://doi.org/10.1787/9789264289062-en"
 EARLIER_ANALYSIS = ["KAZ", "KGZ", "TJK", "TKM", "UZB"]  # the countries of IskakovDamir/central-asia-yll
 
 
@@ -59,6 +62,15 @@ TITLES = {r["category"]: r["title"] for r in read("icd10_titles.csv")}
 SKIPPED = read("skipped.csv")
 CAVEATS = read("derived/caveats.csv")
 MANIFEST = read("manifest.csv")
+PULL_CHECK = {r["item"]: r for r in read("pull_check.csv")}
+FIRST_FLAGS = read("first_scan/flags.csv")
+FIRST_SKIPPED = read("first_scan/skipped.csv")
+FIRST_PULL = "2026-12-08"  # the retrieval date (UTC) of every answer of the first scan
+SERVER_VERSIONS = {  # the version of who-europe-mcp behind the answers of each retrieval date (UTC), from uv.lock
+    FIRST_PULL: "commit 27571d0 of who-europe-mcp (package version 0.0.1, before its first release)",
+    "2026-12-20": "release 0.1.4 of who-europe-mcp from PyPI",
+}
+ADDED_LIST = "10M"  # the list that the amendment of 2026-12-21 adds to the scan
 
 COVID = [f for f in FLAGS if COVID_LABEL in f["labels"]]
 OTHERS = [f for f in FLAGS if COVID_LABEL not in f["labels"]]
@@ -120,6 +132,41 @@ def episodes(flags: list[dict]) -> list[list[dict]]:
         else:
             out.append([f])
     return out
+
+
+def flag_key(f: dict) -> tuple[str, ...]:
+    return (f["iso3"], f["chapter"], f["kind"], f["from_year"], f["to_year"])
+
+
+def compare_scans() -> tuple[list[dict], list[dict], list[dict]]:
+    """Flags that appear in the extended scan, disappear from the first scan, or change in any column."""
+    fields = list(FIRST_FLAGS[0])
+    now = {flag_key(f): {k: f[k] for k in fields} for f in FLAGS}
+    first = {flag_key(f): f for f in FIRST_FLAGS}
+    appear = [now[k] for k in now.keys() - first.keys()]
+    disappear = [first[k] for k in first.keys() - now.keys()]
+    change = [now[k] for k in now.keys() & first.keys() if now[k] != first[k]]
+    return appear, disappear, change
+
+
+def relative_part(kind: str, a: Point, b: Point) -> bool:
+    """The relative part of a rule: half the earlier share for a step, a doubling or a halving for a drift."""
+    if a.share == 0:
+        return True
+    if kind == "step":
+        return abs(b.share - a.share) >= 0.5 * a.share
+    return b.share / a.share >= 2 or b.share / a.share <= 0.5
+
+
+def added_tests() -> list[tuple[str, Point, Point]]:
+    """Every pair of years that the rules test and that has a year under the list added on 2026-12-21."""
+    return [
+        (kind, series[year - gap], b)
+        for _, series in sorted(POINTS.items())
+        for year, b in sorted(series.items())
+        for kind, gap in (("step", 1), ("drift", 5))
+        if year - gap in series and ADDED_LIST in (series[year - gap].icd_list, b.icd_list)
+    ]
 
 
 def leading_cell(iso3: str, code: str, year: int) -> str:
@@ -240,9 +287,10 @@ def coverage() -> str:
         f"- Coverage: the pull asked who-europe-mcp for every year from {years[0]} to {years[-1]} for the "
         f"{len({r['iso3'] for r in SKIPPED} | set(COUNTRY_YEARS))} countries of the WHO European Region "
         f"({scanned + len(SKIPPED):,} country-years). {scanned:,} country-years in {len(COUNTRY_YEARS)} countries are "
-        f"reported under the cause lists 101, 103 or 104 and are scanned. Of the other {len(SKIPPED)}, "
+        f"reported under the cause lists 101, 103, 104 or {ADDED_LIST} and are scanned ({ADDED_LIST} since the amendment "
+        f"of 2026-12-21). Of the other {len(SKIPPED)}, "
         f"{reasons['ICD-9 list']} are reported under an ICD-9 list, {reasons['no data returned']} returned no data, and "
-        f"{sum(len(ys) for c in other.values() for ys in c.values())} sit in WHO's ICD-10 files under lists that "
+        f"{sum(len(ys) for c in other.values() for ys in c.values())} sit in WHO's ICD-10 files under a list that "
         f"METHOD.md does not name and are left out: {other_text}. {listing(absent)} have no scanned year. "
         "`data/skipped.csv` lists every country-year that was left out, with its reason."
     )
@@ -251,12 +299,17 @@ def coverage() -> str:
 def data_section() -> list[str]:
     files = sorted({part for r in MANIFEST for part in r["source_files"].split(";")})
     dates = sorted({parsedate_to_datetime(part.split("@")[1]).date() for part in files})
-    retrieved = sorted(r["retrieved_at"] for r in MANIFEST)
-    assert len(dates) == 1 and retrieved[0][:10] == retrieved[-1][:10], (dates, retrieved[0], retrieved[-1])
+    by_day = defaultdict(list)
+    for r in MANIFEST:
+        by_day[r["retrieved_at"][:10]].append(r["retrieved_at"])
+    assert len(dates) == 1 and set(by_day) == set(SERVER_VERSIONS), (dates, sorted(by_day))
     day = f"{dates[0].day} {dates[0]:%B %Y}"
-    accessed = date.fromisoformat(retrieved[0][:10])
-    accessed = f"{accessed.day} {accessed:%B %Y}"
+    accessed = [date.fromisoformat(d) for d in sorted(by_day)]
     names = [part.split("@")[0] for part in files]
+    pulls = [
+        f"{len(times):,} on {d} between {min(times)[11:16]} and {max(times)[11:16]} UTC with {SERVER_VERSIONS[d]}"
+        for d, times in sorted(by_day.items())
+    ]
     return [
         "## Data",
         "",
@@ -265,13 +318,15 @@ def data_section() -> list[str]:
             f"carries the date that WHO's server gave for its file, and for all {len(files)} files that date is {day}."
         ),
         (
-            f"- Retrieval: {len(MANIFEST):,} answers of who-europe-mcp, retrieved on {retrieved[0][:10]} between "
-            f"{retrieved[0][11:16]} and {retrieved[-1][11:16]} UTC. `data/manifest.csv` lists each answer with its "
-            "retrieval time, its SHA-256 and the WHO file it was computed from."
+            f"- Retrieval: {len(MANIFEST):,} answers of who-europe-mcp, {listing(pulls)}. The answers of the second date "
+            "are those of the country-years that the amendment of 2026-12-21 adds; they were retrieved shortly after "
+            "midnight of 21 December in Almaty, where the amendment is dated. `data/manifest.csv` lists each answer "
+            "with its retrieval time, its SHA-256 and the WHO file it was computed from."
         ),
         (
             f"- How to cite the data: World Health Organization. WHO Mortality Database, raw data files {names[0]} to "
-            f"{names[-1]} (last modified {day}). Geneva: WHO. Accessed {accessed}. {WMD_PAGE}"
+            f"{names[-1]} (last modified {day}). Geneva: WHO. Accessed "
+            f"{listing([f'{d.day} {d:%B %Y}' for d in accessed])}. {WMD_PAGE}"
         ),
         (
             "- WHO's conditions for these files apply to this repository and to anyone who reuses its tables. WHO is "
@@ -286,6 +341,138 @@ def data_section() -> list[str]:
             "names are those of the WHO Mortality Database country table as the stored answers carry them. The titles "
             "of ICD-10 categories were read from WHO's ICD-10 browser (version 2019) and are listed with their "
             "addresses in `data/icd10_titles.csv`."
+        ),
+    ]
+
+
+def added_years_section() -> list[str]:
+    added = sorted(
+        {(iso3, year) for (iso3, _), s in POINTS.items() for year, p in s.items() if p.icd_list == ADDED_LIST}
+    )
+    by_country = defaultdict(list)
+    for iso3, year in added:
+        by_country[iso3].append(year)
+    added_text = listing([f"{COUNTRY_NAMES[c]} {spans(ys)}" for c, ys in sorted(by_country.items())])
+    tests = added_tests()
+    pairs = {(a.iso3, a.year, b.year) for _, a, b in tests}
+    size = {"step": STEP_MIN, "drift": DRIFT_MIN}
+    meet_size = [t for t in tests if abs(t[2].share - t[1].share) >= size[t[0]]]
+    meet_noise = [t for t in tests if passes_noise(t[1], t[2])]
+    meet_relative = [t for t in tests if relative_part(*t)]
+    relative_max = max(abs(b.share - a.share) for _, a, b in meet_relative)
+    median_first = statistics.median(
+        p.share for k, s in POINTS.items() if k[1] == "I00-I99" for p in s.values() if p.icd_list != ADDED_LIST
+    )
+    median_now = statistics.median(p.share for k, s in POINTS.items() if k[1] == "I00-I99" for p in s.values())
+    exact_first = sum(
+        sum(POINTS[(iso3, code)][year].deaths for code in CHAPTER_NAMES) == total
+        for (iso3, year), total in TOTALS.items()
+        if POINTS[(iso3, "I00-I99")][year].icd_list != ADDED_LIST
+    )
+    exact_now = sum(
+        sum(POINTS[(iso3, code)][year].deaths for code in CHAPTER_NAMES) == total
+        for (iso3, year), total in TOTALS.items()
+    )
+    largest = {
+        kind: max((t for t in tests if t[0] == kind), key=lambda t: abs(t[2].share - t[1].share)) for kind in size
+    }
+    largest_text = {
+        kind: f"{COUNTRY_NAMES[a.iso3]}'s {chapter(a.chapter)} chapter from {pct(a.share, 2)} in {a.year} to "
+        f"{pct(b.share, 2)} in {b.year}, a change of {abs(b.share - a.share) * 100:.2f} points"
+        for kind, (_, a, b) in largest.items()
+    }
+    appear, disappear, change = compare_scans()
+    first_points = {k: {y: p for y, p in s.items() if p.icd_list != ADDED_LIST} for k, s in POINTS.items()}
+    first_years = {(iso3, y) for (iso3, _), s in first_points.items() for y in s}
+    first_reasons = Counter(r["reason"] for r in FIRST_SKIPPED)
+    reasons = Counter(r["reason"] for r in SKIPPED)
+    greece = sorted(
+        int(r["year"]) for r in SKIPPED if r["iso3"] == "GRC" and r["reason"] == "ICD-9 list" and int(r["year"]) > 2010
+    )
+    outside = [r for r in SKIPPED if r["reason"].startswith("list")]
+    check = PULL_CHECK
+    same_tables = [
+        item.removeprefix("SHA-256 of ")
+        for item, row in check.items()
+        if item.startswith("SHA-256") and row["same"] == "yes"
+    ]
+    other_tables = [
+        item.removeprefix("SHA-256 of ")
+        for item, row in check.items()
+        if item.startswith("SHA-256") and row["same"] == "no"
+    ]
+    caveat_here = check["countries with the under-registration caveat"]["this_repository"].split()
+    caveat_there = check["countries with the under-registration caveat"]["complete_pull"].split()
+    assert not disappear and not change
+    return [
+        "## Years added on 2026-12-21",
+        "",
+        (
+            f"The first scan, made on {FIRST_PULL}, covered {len(first_years):,} country-years and raised "
+            f"{len(FIRST_FLAGS)} flags. The version of who-europe-mcp it used could not read {len(added)} country-years, "
+            f"{added_text}, which WHO's "
+            f"files hold under list {ADDED_LIST}. Release 0.1.4 reads them, and the amendment of 2026-12-21 in METHOD.md "
+            f"adds them to the scan, because WHO's documentation describes list {ADDED_LIST} as the detailed ICD-10 list "
+            "with three- and four-character codes. They were read from the same WHO files as the first scan. Two "
+            "other groups of country-years that release 0.1.4 can read stay outside: "
+            + listing(
+                [
+                    f"{COUNTRY_NAMES[c]} {spans(sorted(int(r['year']) for r in outside if r['iso3'] == c))}"
+                    for c in sorted({r["iso3"] for r in outside})
+                ]
+            )
+            + f" under list {listing(sorted({r['icd_list'] for r in outside}))}, a special list with codes of its own "
+            "for which the server refuses every chapter question, and Greece "
+            f"{spans(greece)}, which are ICD-9 years."
+        ),
+        "",
+        (
+            f"- Flags: the {len(added)} added country-years bring {len(pairs)} pairs of years that the rules test, "
+            f"{len(tests)} tests in all with the 20 chapters. A flag needs a change of at least {STEP_MIN * 100:.1f} "
+            f"points for a step or {DRIFT_MIN * 100:.1f} points for a drift, and "
+            + (
+                f"none of the {len(tests)} tests reaches"
+                if not meet_size
+                else f"{len(meet_size)} of the {len(tests)} tests reach"
+            )
+            + f" that size. The largest one-year change is {largest_text['step']}. The largest "
+            f"five-year change is {largest_text['drift']}. {len(meet_relative)} tests meet the relative part of a rule "
+            "(for a step a change of at least half the earlier share, for a drift a doubling or a halving), all with "
+            f"changes of less than {math.ceil(relative_max * 1000) / 10:.1f} points, and {len(meet_noise)} meet the "
+            f"noise condition. {len(appear)} flags appear, {len(disappear)} disappear and {len(change)} change, so the "
+            f"extended scan raises the same {len(FLAGS)} flags as the first scan, and every flag, episode and leading "
+            "code in this report is the same for both."
+        ),
+        (
+            "- Other numbers of this report that change: the counts of country-years, the country-years whose 20 "
+            f"chapters add up exactly to the all-cause total ({exact_first:,} of {len(first_years):,} in the first scan, "
+            f"{exact_now:,} of {len(TOTALS):,} now) and the median share of the circulatory chapter "
+            f"({pct(median_first)} in the first scan, {pct(median_now)} now)."
+        ),
+        (
+            f"- Coverage: {len(first_years):,} scanned country-years in the first scan and {len(TOTALS):,} now. "
+            f"`data/skipped.csv` lists {len(SKIPPED)} country-years left out, against {len(FIRST_SKIPPED)} in the first "
+            f"scan ({first_reasons['ICD-9 list']} and {reasons['ICD-9 list']} under an ICD-9 list, "
+            f"{first_reasons['no data returned']} and {reasons['no data returned']} without data). Greece "
+            f'{spans(greece)} moved from the reason "no data returned" to "ICD-9 list", because release 0.1.4 reads '
+            "WHO's ICD-9 file for every year. The table of the first scan is kept in `data/first_scan/skipped.csv`."
+        ),
+        (
+            f"- Two versions of the server: the answers of the first scan come from an earlier version of "
+            f"who-europe-mcp than those of the added years. On {check['retrieval (UTC)']['complete_pull'][:10]} the "
+            "complete pull was repeated with release 0.1.4 in a separate copy of the repository "
+            f"(`scripts/compare_pull.py`, result in `data/pull_check.csv`). It stored answers to the same "
+            f"{int(check['answers to the same question']['this_repository']):,} questions, "
+            f"{int(check['of them with the same total']['this_repository']):,} of them with the same total and "
+            f"{int(check['of them with the same leading codes']['this_repository']):,} with the same leading codes, "
+            f"and gave {listing([f'`{n}`' for n in same_tables])} identical byte for byte. "
+            + (
+                f"{listing([f'`{n}`' for n in other_tables])} differs, because release 0.1.4 attaches WHO/Europe's "
+                f"note on under-registration to the answers of {len(caveat_there)} countries, against "
+                f"{len(caveat_here)} in the stored answers (see Limits)."
+                if other_tables
+                else ""
+            )
         ),
     ]
 
@@ -417,6 +604,12 @@ def flags_section() -> list[str]:
     return lines
 
 
+def episode_span(iso3: str, code: str) -> str:
+    """First and last year of the episodes of one series, which must form a single episode."""
+    (episode,) = [e for e in episodes(OTHERS) if (e[0]["iso3"], e[0]["chapter"]) == (iso3, code)]
+    return f"{min(f['y0'] for f in episode)}-{max(f['y1'] for f in episode)}"
+
+
 def g93(year: int) -> tuple[int, int]:
     rows = LEADING[("KAZ", "G00-G99", year)]
     return sum(int(r["deaths"]) for r in rows if r["code"].startswith("G93")), POINTS[("KAZ", "G00-G99")][year].deaths
@@ -464,6 +657,19 @@ def known_case_section() -> list[str]:
             f"({pct(g13 / all13)}). In 2018 (list {lists[2018]}) the G93 codes among the 20 leading codes of the chapter "
             f"hold {g18:,} of {all18:,} ({pct(g18 / all18)}); codes outside the 20 leading ones are not stored, so "
             "this share is a lower bound."
+        ),
+        "",
+        (
+            "The shift was described in print before this scan. The OECD's review of Kazakhstan's health system "
+            "(OECD Reviews of Health Systems: Kazakhstan 2018, Box 1.2, page 52, "
+            f"{OECD_DOI}) reports that the standardised death rate of ill-defined causes more than quadrupled between "
+            "2006 and 2012 and dropped in 2013, concludes that the method of classifying causes of death must have "
+            "changed between 2012 and 2013, and notes that the rates of nervous system and genitourinary diseases rose "
+            "quickly afterwards. METHOD.md cited a 2025 study of the years from 2014 and did not cite the OECD; the "
+            "review was found on 2026-12-21, while sources for the companion analysis `IskakovDamir/central-asia-yll` "
+            f"were checked. The scan's episodes for {COUNTRY_NAMES[iso3]} in ill-defined causes (R00-R99, "
+            f"{episode_span(iso3, 'R00-R99')}) and in the nervous system chapter ({code}, {episode_span(iso3, code)}) "
+            "cover the years that the box describes."
         ),
     ]
 
@@ -601,6 +807,11 @@ def limits_section() -> list[str]:
     general = Counter(r["caveat"] for r in CAVEATS).most_common(1)[0]
     assert general[1] == len(COUNTRY_YEARS)
     other_lists = [r for r in SKIPPED if r["reason"].startswith("list")]
+    wider = set(PULL_CHECK["countries with the under-registration caveat"]["complete_pull"].split()) & set(
+        COUNTRY_YEARS
+    )
+    late_icd9 = [r for r in SKIPPED if r["reason"] == "ICD-9 list" and int(r["year"]) > 2010]
+    late_countries = sorted({r["iso3"] for r in late_icd9})
     return [
         "## Limits",
         "",
@@ -662,7 +873,12 @@ def limits_section() -> list[str]:
         "",
         (
             f"  {sum(f['iso3'] in under for f in OTHERS)} of the {len(OTHERS)} flags outside the COVID-19 label are in "
-            "these countries."
+            "these countries. Release 0.1.4 of who-europe-mcp attaches the same note also to the answers of "
+            f"{listing(sorted(COUNTRY_NAMES[c] for c in wider if c not in under))}, which have a scanned year (the complete "
+            "pull of the amendment of 2026-12-21, `data/pull_check.csv`), because WHO/Europe's note names the "
+            "Caucasus countries and some countries in the Balkans region besides the central Asian republics. With "
+            f"them, {sum(f['iso3'] in wider for f in OTHERS)} of the {len(OTHERS)} flags are in countries whose "
+            "answers carry it."
         ),
         (
             f"- The COVID-19 label covers {min(f['y1'] for f in COVID)}-{max(f['y1'] for f in COVID)} as fixed in "
@@ -671,8 +887,13 @@ def limits_section() -> list[str]:
         ),
         (
             f"- {len(other_lists)} country-years in WHO's ICD-10 files are outside the scan because they are reported "
-            f"under lists {listing(sorted({r['icd_list'] for r in other_lists}))}, which METHOD.md does not name (see "
-            "Coverage in the Summary)."
+            f"under list {listing(sorted({r['icd_list'] for r in other_lists}))}, which METHOD.md does not name and "
+            "whose codes the server does not translate into ICD-10 chapters (see Coverage in the Summary). The list "
+            "holds totals for most chapters under codes of its own, so these years could enter only through a new rule. "
+            f"{listing([COUNTRY_NAMES[c] for c in late_countries])} reported "
+            f"{spans(sorted(int(r['year']) for r in late_icd9))} under an ICD-9 list, the years before its first "
+            f"scanned year ({listing([str(COUNTRY_YEARS[c][0]) for c in late_countries])}), and METHOD.md leaves ICD-9 "
+            "years out."
         ),
     ]
 
@@ -682,10 +903,20 @@ def summary() -> list[str]:
     inside = known_case_flags()
     rus, (gbr,) = POINTS[("RUS", "G00-G99")], [f for f in FLAGS if (f["iso3"], f["chapter"]) == ("GBR", "F00-F99")]
     circulatory, neoplasms = large_changes("I00-I99"), large_changes("C00-D48")
+    appear, disappear, change = compare_scans()
+    first_years = len({(iso3, y) for (iso3, _), s in POINTS.items() for y, p in s.items() if p.icd_list != ADDED_LIST})
     return [
         "## Summary",
         "",
         coverage(),
+        (
+            f"- First scan and extended scan: the first scan ({FIRST_PULL}) covered {first_years:,} country-years and "
+            f"raised {len(FIRST_FLAGS)} flags. The amendment of 2026-12-21 adds the "
+            f"{len(TOTALS) - first_years} country-years under list {ADDED_LIST}, read with who-europe-mcp 0.1.4 from the "
+            f"same WHO files. They add {len(added_tests())} tests of the rules and no flag: {len(appear)} flags "
+            f"appear, {len(disappear)} disappear and {len(change)} change, so the extended scan raises the same "
+            f"{len(FLAGS)} flags. The section on the years added on 2026-12-21 gives the details."
+        ),
         (
             f"- Flags: {len(FLAGS)} in total. {len(COVID)} fall in chapter U00-U99 in 2020-2023 and carry the label "
             f"that METHOD.md fixed as expected for COVID-19. The other {len(OTHERS)} are the subject of this report: "
@@ -699,7 +930,7 @@ def summary() -> list[str]:
             f"- Check on one known case: {COUNTRY_NAMES[KNOWN_CASE[0]]}'s {CHAPTER_NAMES[KNOWN_CASE[1]]} chapter is "
             f"flagged inside the window that METHOD.md names ({KNOWN_CASE[2]} to {KNOWN_CASE[3]}) by {len(inside)} "
             "flags, each of which coincides with a change of reporting format. The author knew this case before the "
-            "method was written."
+            "method was written, and the OECD described it in 2018."
         ),
         (
             "- Two cases that were not used to write the method (added after the report): the scan finds the "
@@ -725,7 +956,8 @@ def report() -> str:
             "Generated by `scripts/report.py` from the tables under `data/`. The method was fixed in "
             "[METHOD.md](METHOD.md) before any data were pulled, and its amendment of 2026-12-09 records what changed "
             "in this report after a review by an AI model (Claude) run as a separate reviewer; no human expert has "
-            "reviewed the report yet. A flag says that the share of registered deaths in an ICD-10 "
+            "reviewed the report yet. Its amendment of 2026-12-21 adds six country-years that the first scan could not "
+            "read, and the report gives the result of the first scan next to the extended one. A flag says that the share of registered deaths in an ICD-10 "
             "chapter changed faster than METHOD.md allows for one year (a step) or five years (a drift). A flag is a "
             "shift in the recorded cause structure and a candidate for a change in coding or certification. Some flags "
             "are mortality events, because a war, a disaster or an epidemic also moves a chapter's share within a "
@@ -736,6 +968,8 @@ def report() -> str:
         *summary(),
         "",
         *data_section(),
+        "",
+        *added_years_section(),
         "",
         *flags_section(),
         "",
@@ -755,9 +989,30 @@ def readme_blocks() -> dict[str, str]:
     rus, (gbr,) = POINTS[("RUS", "G00-G99")], [f for f in FLAGS if (f["iso3"], f["chapter"]) == ("GBR", "F00-F99")]
     circulatory = large_changes("I00-I99")
     top, top_n = Counter(f["chapter"] for f in OTHERS).most_common(1)[0]
+    first_years = len({(iso3, y) for (iso3, _), s in POINTS.items() for y, p in s.items() if p.icd_list != ADDED_LIST})
+    added = defaultdict(list)
+    for (iso3, code), s in sorted(POINTS.items()):
+        if code == "I00-I99":
+            for year, p in sorted(s.items()):
+                if p.icd_list == ADDED_LIST:
+                    added[iso3].append(year)
+    same = [
+        i.removeprefix("SHA-256 of data/")
+        for i, row in PULL_CHECK.items()
+        if i.startswith("SHA-256") and row["same"] == "yes"
+    ]
+    differ = [
+        i.removeprefix("SHA-256 of data/")
+        for i, row in PULL_CHECK.items()
+        if i.startswith("SHA-256") and row["same"] == "no"
+    ]
     return {
         "findings": (
-            f"The scan covers {len(TOTALS):,} country-years of {len(COUNTRY_YEARS)} countries and raises {len(FLAGS)} "
+            f"The first scan, made on {FIRST_PULL}, covered {first_years:,} country-years and raised "
+            f"{len(FIRST_FLAGS)} flags. The amendment of 2026-12-21 adds {len(TOTALS) - first_years} country-years under "
+            f"list {ADDED_LIST} ({listing([f'{COUNTRY_NAMES[c]} {spans(ys)}' for c, ys in sorted(added.items())])}), which "
+            f"the first scan could not read. They add no flag, so the extended scan covers {len(TOTALS):,} country-years of "
+            f"{len(COUNTRY_YEARS)} countries and raises the same {len(FLAGS)} "
             f"flags: {len(COVID)} fall in chapter U00-U99 in 2020-2023 and are labelled as expected for COVID-19, and "
             f"the other {len(OTHERS)} merge into {len(merged)} episodes in "
             f"{len({(e[0]['iso3'], e[0]['chapter']) for e in merged})} country-chapter series of "
@@ -773,8 +1028,18 @@ def readme_blocks() -> dict[str, str]:
             f"A rebuild from the same WHO files should reproduce the {len(MANIFEST):,} stored answers listed in "
             f"`data/manifest.csv`, the {len(TOTALS):,} country-years of `data/derived/chapter_shares.csv`, the "
             f"{len(SKIPPED)} country-years of `data/skipped.csv` and the {len(FLAGS)} flags of "
-            "`data/derived/flags.csv`, with `chapter_shares.csv` and `flags.csv` identical byte for byte. Every stored "
-            "answer includes its retrieval time, so the retrieval times and SHA-256 values of the manifest change."
+            "`data/derived/flags.csv`. Every stored answer includes its retrieval time, so the retrieval times and "
+            "SHA-256 values of the manifest change. The stored answers of the first scan came from an earlier version "
+            "of who-europe-mcp, and a complete pull with the pinned release 0.1.4 on "
+            f"{PULL_CHECK['retrieval (UTC)']['complete_pull'][:10]} gave "
+            f"{listing([f'`{n}`' for n in same])} identical byte for byte"
+            + (
+                f" and a different {listing([f'`{n}`' for n in differ])}, because "
+                "that release attaches WHO/Europe's note on under-registration to more countries"
+                if differ
+                else ""
+            )
+            + " (`data/pull_check.csv`)."
         ),
     }
 
@@ -788,14 +1053,31 @@ def readme(text: str) -> str:
 
 
 def amendment_numbers() -> list[str]:
-    """Numbers that the amendment of METHOD.md quotes; --check fails if the text no longer holds them."""
+    """Numbers that the amendment of 2026-12-09 quotes, from the first scan; --check fails if the text lacks them."""
     (g13, all13), (g18, all18) = g93(2013), g93(2018)
-    reasons = Counter(r["reason"] for r in SKIPPED)
+    reasons = Counter(r["reason"] for r in FIRST_SKIPPED)
+    first = [f for f in FIRST_FLAGS if COVID_LABEL not in f["labels"]]
     return [
         f"{g13:,} of {all13:,}", pct(g13 / all13), f"{g18:,} of {all18:,}", pct(g18 / all18),
-        f"{len(FLAGS)} flags", f"{len(FORMAT)} flags", f"{len(UNLABELLED)} flags", f"{len(SKIPPED)} country-years",
+        f"{len(FIRST_FLAGS)} flags", f"{sum(FORMAT_LABEL in f['labels'] for f in first)} flags",
+        f"{sum(not f['labels'] for f in first)} flags", f"{len(FIRST_SKIPPED)} country-years",
         f"{reasons['ICD-9 list']} under an ICD-9 list", f"{reasons['no data returned']} for which",
-        f"the {sum(r['reason'].startswith('list') for r in SKIPPED)} above",
+        f"the {sum(r['reason'].startswith('list') for r in FIRST_SKIPPED)} above",
+    ]  # fmt: skip
+
+
+def second_amendment_numbers() -> list[str]:
+    """Numbers that the amendment of 2026-12-21 quotes; --check fails if the text no longer holds them."""
+    appear, disappear, change = compare_scans()
+    tests = added_tests()
+    size = {"step": STEP_MIN, "drift": DRIFT_MIN}
+    largest = {k: max(abs(b.share - a.share) for kind, a, b in tests if kind == k) for k in size}
+    return [
+        f"{len(FIRST_FLAGS)} flags of the first scan", f"{len({(a.iso3, a.year, b.year) for _, a, b in tests})} pairs",
+        f"{len(tests)} tests", f"{largest['step'] * 100:.2f} points", f"{largest['drift'] * 100:.2f} points",
+        f"{len(appear)} flags appear, {len(disappear)} disappear and {len(change)} change",
+        f"{len(TOTALS):,} country-years", f"{len(MANIFEST) - len([r for r in MANIFEST if r['retrieved_at'].startswith(FIRST_PULL)])} answers",
+        f"{len(SKIPPED)} country-years",
     ]  # fmt: skip
 
 
@@ -805,11 +1087,15 @@ def main() -> None:
         for name, text in outputs.items():
             if (ROOT / name).read_text() != text:
                 raise SystemExit(f"{name} differs from a fresh render; run scripts/report.py")
-        amendment = (ROOT / "METHOD.md").read_text().split("## Amendment of 2026-12-09")[1]
-        missing = [number for number in amendment_numbers() if number not in amendment]
-        if missing:
-            raise SystemExit(f"the amendment of METHOD.md no longer holds the computed numbers {missing}")
-        print("REPORT.md, README.md and the amendment of METHOD.md match the tables")
+        method = (ROOT / "METHOD.md").read_text()
+        first = method.split("## Amendment of 2026-12-09")[1].split("## Amendment of 2026-12-21")[0]
+        second = method.split("## Amendment of 2026-12-21")[1]
+        for name, text, numbers in (("2026-12-09", first, amendment_numbers()),
+                                    ("2026-12-21", second, second_amendment_numbers())):  # fmt: skip
+            missing = [number for number in numbers if number not in text]
+            if missing:
+                raise SystemExit(f"the amendment of {name} in METHOD.md no longer holds the computed numbers {missing}")
+        print("REPORT.md, README.md and the two amendments of METHOD.md match the tables")
         return
     for name, text in outputs.items():
         (ROOT / name).write_text(text)
