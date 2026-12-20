@@ -1,15 +1,18 @@
 """Pull registered deaths by ICD-10 chapter for every country of the WHO European Region (METHOD.md, Data).
 
-Usage: uv run python scripts/pull_chapters.py [--skipped-only] [ISO3 ...]
+Usage: uv run python scripts/pull_chapters.py [--skipped-only | --new-only] [ISO3 ...]
 
 For each country and year from 1990 to 2025 the script asks for all causes. A year without data, or with a cause list
-other than 101, 103 and 104, is left out of the scan and written to data/skipped.csv with its cause list, the WHO file
+other than 101, 103, 104 and 10M (added by the amendment of 2026-12-21), is left out of the scan and written to data/skipped.csv with its cause list, the WHO file
 that holds it and the reason. For every other year it asks for each chapter of METHOD.md, both sexes. A chapter that
 the condensed list 101 cannot isolate is recorded as refused. Answers are stored under data/raw/chapters/ and listed
 in data/manifest.csv; refusals are listed in data/refused.csv.
 
 With --skipped-only the script asks the all-causes question again for every country and year and rewrites
 data/skipped.csv without pulling any chapter, so the file can be rebuilt next to answers that are already stored.
+
+With --new-only a country-year that already has a stored all-causes answer is left as it is, and chapters are pulled
+only for the others. data/skipped.csv is rewritten as without the option, and data/refused.csv keeps its rows.
 """
 
 from __future__ import annotations
@@ -20,7 +23,7 @@ import sys
 import time
 from pathlib import Path
 
-from shifts.server import ROOT, Server, slug
+from shifts.server import RAW, ROOT, Server, slug
 
 COUNTRIES = [
     "ALB",
@@ -81,7 +84,7 @@ CHAPTERS = [
     "A00-B99", "C00-D48", "D50-D89", "E00-E90", "F00-F99", "G00-G99", "H00-H59", "H60-H95", "I00-I99", "J00-J99",
     "K00-K93", "L00-L99", "M00-M99", "N00-N99", "O00-O99", "P00-P96", "Q00-Q99", "R00-R99", "V01-Y98", "U00-U99",
 ]  # fmt: skip
-ICD10_LISTS = {"101", "103", "104"}
+ICD10_LISTS = {"101", "103", "104", "10M"}
 YEARS = range(1990, 2026)
 SKIPPED_FIELDS = ["iso3", "year", "icd_list", "source_file", "reason"]
 
@@ -111,7 +114,7 @@ def merge_rows(path: Path, fields: list[str], countries: list[str], new: list[di
         writer.writerows(sorted(keep + new, key=lambda r: [r[f] for f in fields]))
 
 
-async def main(countries: list[str], skipped_only: bool) -> None:
+async def main(countries: list[str], skipped_only: bool, new_only: bool) -> None:
     assert len(COUNTRIES) == 53, len(COUNTRIES)
     started = time.monotonic()
     refused: list[dict[str, str]] = []
@@ -130,7 +133,7 @@ async def main(countries: list[str], skipped_only: bool) -> None:
                     skipped.append(await skipped_row(server, iso3, year))
                     continue
                 years += 1
-                if skipped_only:
+                if skipped_only or (new_only and (RAW / base / "all.json").exists()):
                     continue
                 await server.call(
                     "get_deaths_by_age",
@@ -149,10 +152,14 @@ async def main(countries: list[str], skipped_only: bool) -> None:
     merge_rows(ROOT / "data" / "skipped.csv", SKIPPED_FIELDS, countries, skipped)
     print(f"{len(skipped)} skipped country-years")
     if not skipped_only:
-        merge_rows(ROOT / "data" / "refused.csv", ["iso3", "year", "icd_list", "chapter", "reason"], countries, refused)
+        replaced = [] if new_only else countries
+        merge_rows(ROOT / "data" / "refused.csv", ["iso3", "year", "icd_list", "chapter", "reason"], replaced, refused)
         print(f"{len(refused)} refused chapter queries")
 
 
 if __name__ == "__main__":
-    arguments = [a.upper() for a in sys.argv[1:] if a != "--skipped-only"]
-    asyncio.run(main(arguments or COUNTRIES, "--skipped-only" in sys.argv))
+    options = {a for a in sys.argv[1:] if a.startswith("--")}
+    if unknown := options - {"--skipped-only", "--new-only"}:
+        raise SystemExit(f"unknown option {', '.join(sorted(unknown))}")
+    arguments = [a.upper() for a in sys.argv[1:] if not a.startswith("--")]
+    asyncio.run(main(arguments or COUNTRIES, "--skipped-only" in options, "--new-only" in options))
