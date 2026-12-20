@@ -1,4 +1,5 @@
 import csv
+import hashlib
 from fractions import Fraction
 
 from shifts.scan import Point, flags, is_drift, is_step, labels
@@ -136,3 +137,64 @@ def test_exact_arithmetic_gives_the_same_decisions_on_the_released_shares():
             for kind, gap, test in (("step", 1, is_step), ("drift", 5, is_drift)):
                 if year - gap in points:
                     assert test(points[year - gap], b) == exact(points[year - gap], b, kind), (b, kind)
+
+
+# Added on 2026-12-21 (METHOD.md, amendment): the extended scan, the first scan and the two pulls.
+
+FIRST_CHAPTER_SHARES_SHA256 = "ac6ea8988d9c08d0a3390b0b68529e393de7acbbe6d05b33297f30dabc74ebe7"
+FIRST_FLAGS_SHA256 = "6d5e040bbdff85431de7203b1ebc328c05cfa179c81261344e48520a500444db"
+FIRST_SKIPPED_SHA256 = "e679b06d86acdcea11e9ae16127c7be8c91a5b87b47ce1b110bcddd153c89bf6"
+FIRST_MANIFEST_SHA256 = "ea54d14f8781c209dac9fdebe326f92666885fb0aa5fe7872082a0c3488804ed"
+ADDED_LIST = "10M"
+
+
+def kept_lines(path, keep):
+    """The lines of a CSV file, header included, whose parsed row passes ``keep``, as bytes."""
+    lines = path.read_bytes().splitlines(keepends=True)
+    header = next(csv.reader([lines[0].decode()]))
+    rows = [line for line in lines[1:] if keep(dict(zip(header, next(csv.reader([line.decode()])), strict=True)))]
+    return b"".join([lines[0], *rows])
+
+
+def test_first_scan_is_the_extended_scan_without_the_added_list():
+    first = kept_lines(DERIVED / "chapter_shares.csv", lambda r: r["icd_list"] != ADDED_LIST)
+    assert hashlib.sha256(first).hexdigest() == FIRST_CHAPTER_SHARES_SHA256
+    series = {
+        key: {y: p for y, p in points.items() if p.icd_list != ADDED_LIST} for key, points in released_series().items()
+    }
+    with (ROOT / "data" / "first_scan" / "flags.csv").open(newline="") as handle:
+        first_flags = list(csv.DictReader(handle))
+    assert [{key: str(value) for key, value in f.items()} for f in flags(series)] == first_flags
+
+
+def test_first_scan_tables_are_kept_byte_for_byte():
+    assert hashlib.sha256((ROOT / "data" / "first_scan" / "flags.csv").read_bytes()).hexdigest() == FIRST_FLAGS_SHA256
+    skipped = (ROOT / "data" / "first_scan" / "skipped.csv").read_bytes()
+    assert hashlib.sha256(skipped).hexdigest() == FIRST_SKIPPED_SHA256
+    first_pull = kept_lines(ROOT / "data" / "manifest.csv", lambda r: r["retrieved_at"].startswith("2026-12-08"))
+    assert hashlib.sha256(first_pull).hexdigest() == FIRST_MANIFEST_SHA256
+
+
+def test_skipped_years_differ_from_the_first_scan_only_where_the_amendment_says():
+    def rows(path):
+        with path.open(newline="") as handle:
+            return {(r["iso3"], r["year"]): r for r in csv.DictReader(handle)}
+
+    first, now = rows(ROOT / "data" / "first_scan" / "skipped.csv"), rows(ROOT / "data" / "skipped.csv")
+    added = {key for key, r in first.items() if r["icd_list"] == ADDED_LIST}
+    assert added == {("NLD", str(y)) for y in range(1996, 2000)} | {("SWE", "1997"), ("SWE", "1998")}
+    assert set(first) - set(now) == added and set(now) <= set(first)
+    changed = {key for key in now if now[key] != first[key]}
+    assert changed == {("GRC", "2011"), ("GRC", "2012"), ("GRC", "2013")}
+    assert all(now[key]["reason"] == "ICD-9 list" and first[key]["reason"] == "no data returned" for key in changed)
+
+
+def test_pull_check_refers_to_the_committed_tables():
+    with (ROOT / "data" / "pull_check.csv").open(newline="") as handle:
+        check = {r["item"]: r for r in csv.DictReader(handle)}
+    tables = [item.removeprefix("SHA-256 of ") for item in check if item.startswith("SHA-256 of ")]
+    assert len(tables) == 6
+    for name in tables:
+        assert check[f"SHA-256 of {name}"]["this_repository"] == hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+    with (ROOT / "data" / "manifest.csv").open(newline="") as handle:
+        assert check["stored answers"]["this_repository"] == str(sum(1 for _ in csv.DictReader(handle)))
