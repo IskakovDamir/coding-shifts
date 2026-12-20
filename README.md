@@ -43,6 +43,10 @@ WHO updates its files over time, so a later pull can return other counts and oth
 
 Two checks need no pull. `uv run pytest` recomputes the flags from `data/derived/chapter_shares.csv` and compares them with `data/derived/flags.csv`. `uv run python scripts/report.py --check` renders REPORT.md and the generated paragraphs of this file again and fails if they differ from the committed text. `scripts/icd_titles.py` fetches the titles of ICD-10 categories from WHO's ICD-10 browser and is needed only when the leading codes change.
 
+## How AI was used
+
+This analysis was made with Claude Code, an AI coding agent made by Anthropic. Claude Code wrote most of the code, ran the analysis and drafted the text. Damir Iskakov set the question, chose the sources, the periods and the comparisons, and is responsible for the content. Separate Claude agents reviewed the work, and the dated amendments record what they found. No human expert has reviewed it yet.
+
 ## Licence
 
 Code: MIT. The tables are derived from the WHO Mortality Database and fall under WHO's conditions above.
