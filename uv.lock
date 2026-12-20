@@ -179,7 +179,7 @@ requires-dist = [
     { name = "matplotlib", marker = "extra == 'figures'", specifier = ">=3.8" },
     { name = "mcp", specifier = ">=2.3,<3" },
     { name = "pytest", marker = "extra == 'test'" },
-    { name = "who-europe-mcp", git = "https://github.com/IskakovDamir/who-europe-mcp?rev=27571d0" },
+    { name = "who-europe-mcp", specifier = "==0.1.4" },
 ]
 provides-extras = ["figures", "test"]
 
@@ -1659,13 +1659,18 @@ wheels = [
 
 [[package]]
 name = "who-europe-mcp"
-version = "0.0.1"
-source = { git = "https://github.com/IskakovDamir/who-europe-mcp?rev=27571d0#27571d0696a70b45ccf04b545b5ce392155000e4" }
+version = "0.1.4"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "certifi" },
     { name = "click" },
     { name = "httpx" },
     { name = "mcp" },
     { name = "platformdirs" },
+    { name = "pydantic" },
     { name = "pypdf" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/cc/89/3340245a8862ca89a5ef67cf8fe1ac79a351b15b93947ce988717404d5b4/who_europe_mcp-0.1.4.tar.gz", hash = "sha256:5c05a3d89eb58bb9efc51050fda7c15545ba59ad927e00efa44aea01860da650", size = 115737, upload-time = "2026-12-09T19:09:26.178Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ad/56/f2a6140f0c3550c0b4e6f84e95014b818b902e9e9f16d33f246d71caded6/who_europe_mcp-0.1.4-py3-none-any.whl", hash = "sha256:096e751bee6115ecfbee64b30d43591d8109ca047d9ff3e60a686d0fe5062fd2", size = 64600, upload-time = "2026-12-09T19:09:24.957Z" },
 ]
