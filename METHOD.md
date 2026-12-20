@@ -84,3 +84,29 @@ None of the following was fixed in advance. The definitions were chosen after th
 - Measurements of what the rules cannot see: year-on-year changes in large chapters that the relative part of the step rule excludes, the asymmetry of that part between rises and falls, changes across gaps in the reported years, and flags whose two years differ by 10% or more in all-cause registered deaths.
 - The countries without a COVID-19 flag, sorted by reason, including Tajikistan and Uzbekistan, whose files hold no death under U00-U99.
 - A data dictionary in `data/README.md`, and the caveats of the stored answers in `data/derived/caveats.csv`.
+
+## Amendment of 2026-12-21, years that the server could not read before
+
+Claude Code, an AI coding agent, wrote this amendment and did the work it describes, at the author's request. No human expert has reviewed it. The sections up to "How both results are kept" were committed before any chapter count of the country-years below was pulled for this repository. The 281 flags of the first scan were known at that point, so the decision on which years enter was made with the first result in view. The rules, the thresholds, the labels and the chapters are unchanged.
+
+### What can be read now
+
+The first scan used commit 27571d0 of who-europe-mcp (package version 0.0.1, before its first release). Release 0.1.4 of 2026-12-09 answers all causes for 11 country-years for which that version gave no total: the Netherlands 1996-1999 and Sweden 1997-1998 under list 10M, Portugal 2004-2005 under list UE1, and Greece 2011-2013 under the ICD-9 list 09B. The amendment of 2026-12-09 explains why they were missing.
+
+WHO's files have not changed in between. On 2026-12-21 WHO's server gives the same Last-Modified dates for the six ICD-10 files as `data/manifest.csv` records for the first pull, all on 2 September 2026. The years added below are therefore read from the same version of WHO's files as the first scan.
+
+### Which of them enter the scan
+
+The Data section takes "every year in which a country reports ICD-10 data to the WHO Mortality Database (cause lists 101, 103 and 104)" and measures deaths by ICD-10 chapter with `get_deaths_by_age`. Read by the lists in the brackets alone, none of the 11 country-years enters, the scan stays as it was, and its result is the 281 flags of the first scan. The amendment of 2026-12-09 used that reading. This amendment goes back to the criterion that the brackets illustrate, ICD-10 data that the server can give by chapter, and applies it to each list.
+
+- List 10M enters: the Netherlands 1996-1999 and Sweden 1997-1998. WHO's documentation of the files (Annex 2, field "List") describes it as the detailed ICD-10 list with three- and four-character codes, whose records are mutually exclusive. Its rows are ICD-10 codes like those of lists 103 and 104, and release 0.1.4 reads them in the same way.
+- List UE1 stays outside: Portugal 2004-2005. It is a special list with codes of its own (Table 10 of the documentation), and the server refuses all 20 chapter questions of the Data section for both years. The list does hold totals for most chapters under codes such as CH09, so the years could be read by a hand-made translation of its codes. That translation would be a new rule, and no rule is added here.
+- The ICD-9 years stay outside: Greece 2011-2013. The Data section leaves ICD-9 years out, and the server refuses all 20 chapter questions for them as well.
+
+### What the new years can change
+
+A flag depends on two years of one series. The six new years come before the first scanned year of their countries (2000 in the Netherlands, 1999 in Sweden), and the stored answers for all other years stay as they are. The new years can therefore add flags and cannot remove or change one. They add 12 pairs of years, each tested in 20 chapters: for the Netherlands the steps 1996-1997, 1997-1998, 1998-1999 and 1999-2000 and the drifts 1996-2001, 1997-2002, 1998-2003 and 1999-2004, and for Sweden the steps 1997-1998 and 1998-1999 and the drifts 1997-2002 and 1998-2003. A flag between list 10M and list 104 carries the label for a change of cause list.
+
+### How both results are kept
+
+The tables of the first scan that the new years change are kept byte for byte under `data/first_scan/`. The tables under `data/` hold the extended scan, and REPORT.md gives the result of the first scan next to it. Release 0.1.4 is used only for the country-years that had no stored answer. To check that the two versions of the server do not differ in what the scan uses, the complete pull is repeated with release 0.1.4 in a separate copy of the repository, and the outcome is given below.
