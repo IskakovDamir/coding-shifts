@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this analysis, please cite it using the metadata from this file. The MIT licence covers the code. The tables are derived from the WHO Mortality Database and fall under WHO's conditions, which the section Data and conditions of use of README.md describes."
+type: software
+title: "coding-shifts"
+abstract: "A scan of the countries of the WHO European Region for sudden shifts in the recorded structure of causes of death, built on who-europe-mcp and the WHO Mortality Database. For each country and ICD-10 chapter it flags steps and drifts in the chapter's share of registered deaths under rules that were fixed before the data were pulled, and each flag is a candidate for a change in coding or certification."
+authors:
+  - given-names: Damir
+    family-names: Iskakov
+repository-code: "https://github.com/IskakovDamir/coding-shifts"
+license: MIT
+keywords:
+  - cause of death
+  - mortality statistics
+  - ICD-10
+  - coding changes
+  - data quality
+  - WHO European Region
