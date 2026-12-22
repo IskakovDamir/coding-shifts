@@ -87,7 +87,7 @@ None of the following was fixed in advance. The definitions were chosen after th
 
 ## Amendment of 2026-12-21, years that the server could not read before
 
-Claude Code, an AI coding agent, wrote this amendment and did the work it describes, at the author's request. No human expert has reviewed it. The sections up to "How both results are kept" were committed before any chapter count of the country-years below was pulled for this repository. The 281 flags of the first scan were known at that point, so the decision on which years enter was made with the first result in view. The rules, the thresholds, the labels and the chapters are unchanged.
+This amendment and the work it describes were made with Claude Code, an AI coding agent, at the author's request. No human expert has reviewed it. The sections up to "How both results are kept" were committed before any chapter count of the country-years below was pulled for this repository. The 281 flags of the first scan were known at that point, so the decision on which years enter was made with the first result in view. The rules, the thresholds, the labels and the chapters are unchanged.
 
 ### What can be read now
 
