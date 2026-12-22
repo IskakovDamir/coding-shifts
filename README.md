@@ -47,7 +47,7 @@ Two checks need no pull. `uv run pytest` recomputes the flags from `data/derived
 
 ## How AI was used
 
-This analysis was made with Claude Code, an AI coding agent made by Anthropic. Claude Code wrote most of the code, ran the analysis and drafted the text. Damir Iskakov set the question, chose the sources, the periods and the comparisons, and is responsible for the content. Separate Claude agents reviewed the work, and the dated amendments record what they found. Claude Code also made the amendment of 2026-12-21: the decision on which country-years enter, the pull, the comparison of the two pulls and the changes to the report. No human expert has reviewed it yet.
+Damir Iskakov used Claude Code, an AI coding agent made by Anthropic, for the code and the writing. He set the question, chose the sources, the periods and the comparisons, and is responsible for the content. No human expert has reviewed it yet.
 
 ## Licence
 
