@@ -51,7 +51,7 @@ The scan must flag Kazakhstan's chapter G00-G99 (as a step, a drift or both) bet
 
 ## Amendment of 2026-12-09, after the report
 
-An independent review of the first version of REPORT.md (commit f26811f) led to the changes below. The review was made by an AI model (Claude) run as a separate reviewer that was given the repository and not the reasoning behind it, at the author's request; no human expert has reviewed this work yet. The rules, the thresholds, the two labels, the stored answers and the 281 flags they produce are unchanged: `data/derived/chapter_shares.csv` and `data/derived/flags.csv` are byte for byte the files of the first version, and a test now recomputes the flags from the released chapter shares. Everything recorded here is either presentation of the same flags or analysis that was added after the results had been seen, and REPORT.md marks the second kind as added after the report and exploratory.
+An independent review of the first version of REPORT.md (commit f26811f) led to the changes below. The review was made by an AI model run as a separate reviewer that was given the repository and not the reasoning behind it, at the author's request; no human expert has reviewed this work yet. The rules, the thresholds, the two labels, the stored answers and the 281 flags they produce are unchanged: `data/derived/chapter_shares.csv` and `data/derived/flags.csv` are byte for byte the files of the first version, and a test now recomputes the flags from the released chapter shares. Everything recorded here is either presentation of the same flags or analysis that was added after the results had been seen, and REPORT.md marks the second kind as added after the report and exploratory.
 
 ### Wording
 
@@ -87,7 +87,7 @@ None of the following was fixed in advance. The definitions were chosen after th
 
 ## Amendment of 2026-12-21, years that the server could not read before
 
-This amendment and the work it describes were made with Claude Code, an AI coding agent, at the author's request. No human expert has reviewed it. The sections up to "How both results are kept" were committed before any chapter count of the country-years below was pulled for this repository. The 281 flags of the first scan were known at that point, so the decision on which years enter was made with the first result in view. The rules, the thresholds, the labels and the chapters are unchanged.
+This amendment and the work it describes were made with AI at the author's request. No human expert has reviewed it. The sections up to "How both results are kept" were committed before any chapter count of the country-years below was pulled for this repository. The 281 flags of the first scan were known at that point, so the decision on which years enter was made with the first result in view. The rules, the thresholds, the labels and the chapters are unchanged.
 
 ### What can be read now
 

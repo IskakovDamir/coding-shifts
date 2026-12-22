@@ -47,7 +47,7 @@ Two checks need no pull. `uv run pytest` recomputes the flags from `data/derived
 
 ## How AI was used
 
-Damir Iskakov used Claude Code, an AI coding agent made by Anthropic, for the code and the writing. He set the question, chose the sources, the periods and the comparisons, and is responsible for the content. No human expert has reviewed it yet.
+Damir Iskakov used AI for the code and the writing. He set the question, chose the sources, the periods and the comparisons, and is responsible for the content. No human expert has reviewed it yet.
 
 ## Licence
 
