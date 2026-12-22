@@ -10,6 +10,8 @@ The first scan, made on 2026-12-08, covered 1,113 country-years and raised 281 f
 
 The full results, the cases the scan misses and the limits of the rules are in [REPORT.md](REPORT.md). The paragraph above is written by `scripts/report.py` from the released tables.
 
+No human expert has reviewed the scan or the report yet.
+
 ## What is here
 
 - [METHOD.md](METHOD.md): the method, committed before any data were pulled. Its text is not edited; everything that was added or reworded later is in the dated amendments at its end. The amendment of 2026-12-21 adds the six country-years under list 10M that the first scan could not read and records the result.
@@ -44,10 +46,6 @@ A rebuild from the same WHO files should reproduce the 23,499 stored answers lis
 WHO updates its files over time, so a later pull can return other counts and other flags. Every row of `data/manifest.csv` names the WHO file it was computed from and the date WHO's server gave for that file. A new pull that shows another date there has read newer files, and its counts can differ from the committed tables. The pinned version of who-europe-mcp is in `pyproject.toml` and `uv.lock`: release 0.1.4 from PyPI since 2026-12-21. The answers of the first scan came from commit 27571d0 of who-europe-mcp (package version 0.0.1, before its first release).
 
 Two checks need no pull. `uv run pytest` recomputes the flags from `data/derived/chapter_shares.csv` and compares them with `data/derived/flags.csv`, and checks that the tables without list 10M are those of the first scan. `uv run python scripts/report.py --check` renders REPORT.md and the generated paragraphs of this file again and fails if they differ from the committed text. `scripts/icd_titles.py` fetches the titles of ICD-10 categories from WHO's ICD-10 browser and is needed only when the leading codes change.
-
-## How AI was used
-
-Damir Iskakov used AI for the code and the writing. He set the question, chose the sources, the periods and the comparisons, and is responsible for the content. No human expert has reviewed it yet.
 
 ## Licence
 
